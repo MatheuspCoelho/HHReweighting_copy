@@ -1,0 +1,242 @@
+\section{Analysis-level application}
+\label{sec:validation_realistic}
+
+
+As discussed, the usage of ELR in realistic contexts demands the usage of ELR schemes beyond the 1D-differential approach, in particular for the low-mass tail, as it is the phase space portion most affected by experimental cuts. The only way to keep track of the effects introduced by analysis selections in any differential distribution, is by having a more general description of the event kinematics, as provided by the 3D formula. This is evidenced in Figure \ref{fig:1D_3D_comparison}, where we compare the 1D and 3D approaches in the signal region of a HH$\to$$b\bar{b}b\bar{b}$ measurement (see more details in Section \ref{heft realistic}). Likewise, the choice of reference samples becomes even more crucial when applying the ELR at the analysis-level. The reason why this is an important step is clear: as we rely on generator-level samples for the fit, the coefficients do not carry any information about the differential cut efficiency. In this sense, since the EFT space encompasses a broad variety of kinematic features, the changes in shapes due to analysis selections might be completely different in the SM sample compared to other points with BSM-like kinematics. The use of multiple input samples helps to average out these effects, thereby reducing possible mismodeling caused by a poor choice of reference sample. With these considerations, from here on we consider only the "3D multi-ref" approach as indicated in Figure \ref{stats}.
+
+\begin{figure}[t]
+    \centering
+  \begin{minipage}[b]{0.5\linewidth}
+    \centering
+        \includegraphics[width=1\linewidth]{Figures/mhh_resolved_(3)_klambda_5_ct_1_ctt_0_cggh_0_cgghh_0.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.5\linewidth}
+    \centering
+      \includegraphics[width=1\linewidth]{Figures/mhh_resolved_klambda_1_ct_1_ctt_0_cggh_0_cgghh_0.pdf}
+  \end{minipage}\hfill
+    \caption{Comparison between 1D and 3D HEFT ELR for the $\kappa_\lambda=5$ (left) and SM (right) points, showing the $m_{\HH}$ distributions in the signal region defined by the $\HH\to b\bar{b}b\bar{b}$ search described in Ref.~\cite{CMS:2026znu}}
+    \label{fig:1D_3D_comparison}
+\end{figure}
+
+%\subsection{Automatic tool for event-level reweighting}
+
+%The event-level resampling workflow is centrally managed by the \texttt{ELReweighter} package. This tool acts as an optimized evaluation engine that dynamically computes the target weight $w(\vec{x}; \vec{\mathbf{c}})$ for any given event characterized by its phase space coordinates $\xi$ and a new set of coupling constants $\vec{\mathbf{c}}$. Since the event-level weight can be written as a polynomial function of the A-coefficients and couplings, the weight can be analytically parameterized as:
+
+%\begin{equation}
+%w \propto Poly(\mathbf{c}^{HEFT}, \mathbf{A}(\xi)) = \sum_{i=0}^{23} A_i \cdot x_i, 
+%\end{equation}
+%where $x_i$ depends from the couplings, while $A$ depends on the event kinematic.
+
+%Operationally, the tool require as input event-level phase space information, $\xi$, the analysis event weight for all the simulated samples. These information, stored in a ROOT TTree, are used to obtain an event-weight to map the input sample to the defined target. Since the multi-ref 3D approach shown a better results, the basic idea of the tool is to use all the available input samples, obtain for all the event the weight for a specific target. Then, the final distribution of each sample are used for a bin-by-bin weighted average using the statistical error as weight. With this approach, we are sure to use per each kinematic region the inputs with more events, without a preselection of the input samples.
+%Additionally, the tool produce systematic variation expected on the final distribution due to A parameters uncertainties. The up and down distribution are obtained propagating the error on A parameters to the final event weight,
+%\begin{equation}
+%\begin{split}
+%    \sigma^2_w = (\frac{\sigma_{Poly(\mathbf{c}^{target},\mathbf{A}^j)}}{Poly(\mathbf{c}^{input},\mathbf{A}^j)})^2\\ 
+%& +(\frac{Poly(\mathbf{c}^{target},\mathbf{A}^j) * \sigma_{Poly(\mathbf{c}^{input},\mathbf{A}^j)}}{Poly(\mathbf{c}^{input},\mathbf{A}^j)^2})^2 \\
+%& - 2 * Poly(\mathbf{c}^{target},\mathbf{A}^j)* \frac{cov(Poly(\mathbf{c}^{input},\mathbf{A}^j), Poly(\mathbf{c}^{target},\mathbf{A}^j))}{Poly(\mathbf{c}^{input},\mathbf{A}^j)^3}
+%\end{split}
+%\end{equation}
+
+
+
+
+
+
+
+
+
+
+
+
+% TEST
+\subsection{Automatic tool for event-level reweighting: \texttt{ELReweighter}}
+\label{sec:elreweighter}
+
+The ELR workflow is centrally managed by the \texttt{ELReweighter} package. This tool acts as an optimized evaluation engine that dynamically computes the event-level target weight 
+\begin{equation}\label{ELReweighter}
+    w_i=\frac{Poly(\mathbf{c}^{\text{target}}, \mathbf{A}^j)}{Poly(\mathbf{c}^{\text{input}}_i, \mathbf{A}^j)},
+\end{equation}
+where $j$ corresponds to a given 3D-bin in the set of phase space variables used for extracting the $A-$coefficients, and $i$ corresponds to a given simulated sample used as input.
+
+Apart from the coefficients, the minimal input required by the tool are the event-level phase space information, $\xi=\{m_\HH,|\cos\theta^*|,p^\HH_T\}$, the NLO generator-level weights, and the total cross section for all simulated input samples. This information, stored in a \texttt{ROOT TTree} format, is used to compute the weights shown on equation \eqref{ELReweighter}. Following the 3D multi-ref approach, the tool constructs the target distribution independently for all the available input samples, and then builds a final distribution by doing a bin-by-bin weighted average sum using the statistical error of each input sample. With this approach, one considers all available simulated samples while favoring the most statistically stable ones, thereby avoiding an arbitrary pre-selection.
+Additionally, the tool produces the systematic variation expected on the final distribution due to uncertainties on the $A$-coefficients. The up and down distributions are obtained by propagating the error on the coefficients to the final event weight,
+\begin{equation}
+\begin{split}
+    \sigma^2_w &= \bigg(\frac{\sigma_{Poly(\mathbf{c}^{\text{target}},\mathbf{A}^j)}}{Poly(\mathbf{c}^{\text{input}},\mathbf{A}^j)}\bigg)^2 +\bigg(\frac{Poly(\mathbf{c}^{target},\mathbf{A}^j) \times \sigma_{Poly(\mathbf{c}^{\text{input}},\mathbf{A}^j)}}{Poly(\mathbf{c}^{\text{input}},\mathbf{A}^j)^2}\bigg)^2 \\ 
+& - 2 \times Poly(\mathbf{c}^{\text{target}},\mathbf{A}^j)\times \frac{cov(Poly(\mathbf{c}^{\text{input}},\mathbf{A}^j), Poly(\mathbf{c}^{\text{target}},\mathbf{A}^j))}{Poly(\mathbf{c}^{\text{input}},\mathbf{A}^j)^3},
+\end{split}
+\end{equation}
+where $cov$ denotes the corresponding covariance matrix. Additionally, the tool also accommodates other sources of systematic variations, which can be included as additional branches in the input (e.g., PDF and pile-up weights) or as additional up and down variation trees (e.g., jet energy scale).
+
+
+
+Figure~\ref{fig:elr_workflow} shows the resulting workflow. The two inputs come from independent sources, namely this report, which furnishes the \texttt{json} files with the coefficients and their covariance, and a given analysis, which produces the input histograms. At the run time the \texttt{json} files are converted into the \texttt{correctionlib} file-format. From there the chain is mechanical---reconstruct the \HH
+kinematics, evaluate Eq.~\eqref{ELReweighter} and its uncertainty, histogram the fit
+variable in its nominal, up and down variations, and combine the inputs by the weighted average described above. The final product is the same object the analysis is expected to
+produce. To wit: a set of shapes, one file per target coupling point. In particular, those shapes can be 
+the templates that the matrix method of Ref.~\cite{HHMatrix_R5} consumes, so the two
+methods meet at this point. The ELR produces the templates for the basis points discussed in Ref.~\cite{HHMatrix_R5},
+and the matrix method inverts them to reach any point of the parameter space. %Seen from the statistical analysis, the only change is that more templates are available to it.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{Figures/elr_workflow.pdf}
+\caption{Workflow of the \texttt{ELReweighter} package, adapted from its documentation. The chain runs from the input samples provided by an analysis to the final shapes entering the fit in the statistical analysis, represented by the last box on the right---
+the \textsc{Combine}~\cite{CMS:2024onh} step in the case of CMS. The coefficients published with this report enter from above as a
+\texttt{json} file, converted into the \texttt{correctionlib} format. Only the two boxes inside the
+dashed region are performed by the tool.}
+\label{fig:elr_workflow}
+\end{figure}
+
+It is important to emphasize that the \texttt{ELReweighter} is by construction independent of how the input histograms were built, or which framework was used to select the events, or even how the shapes will be subsequently fitted, as it just consumes and produces \texttt{ROOT} trees. This allows the ELR to be just a standalone step before the statistical analysis, running on the same shapes that would otherwise have gone into the datacards directly. Therefore, the statistical analysis is not modified at all, as well as nothing has to be integrated to the analysis framework itself. In other words, with this ELR tool an analysis that already produces shapes for one coupling point has the possibility of acquiring shapes for an arbitrary number of points in the parameter space just by inserting one extra standalone step between its existing output and its existing fitting machinery. This is also what makes the material of this report usable by analyses that were not
+designed with any EFT interpretation in mind. The
+coefficients can be picked up by any group whose samples can be written as a tree with generator-level weights and \HH{} kinematics, independently of the experiment's software stack and of the release cycle it is tied to.
+
+\subsection{Validation in realistic phase spaces}\label{heft realistic}
+
+%\subsubsection{HEFT}\label{heft realistic}
+
+For the purpose of testing the HEFT ELR in a real data analysis context, we use the signal region information released by the CMS Run 3 \HH$\to b\bar b b\bar b$ search \cite{CMS:2026znu}, available in the HEPData format \cite{hepdata.171917,Maguire:2017ypu}. The material contains all the experimental selections applied to generator-level events, for four $\kappa_\lambda$ scenarios: $\kappa_\lambda=0,\,1,\,2.45,\,5$. This is done separately for two of the topologies explored in the search, namely resolved, and merged. While the former targets the regime where the four $b$-quarks can be individually reconstructed without overlapping, the latter targets the case where the $b$-jets are produced highly collimated, therefore leaving two large merged jets in the calorimeter. The distributions are used both as input to the \texttt{ELReweighter} and as comparisons to its results. 
+
+
+\begin{figure}[t]
+  \centering
+  \begin{minipage}[b]{0.5\linewidth}
+    \centering
+      \includegraphics[width=0.95\linewidth]{Figures/pth_resolved_(0)_klambda_0_ct_1_ctt_0_cggh_0_cgghh_0.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.5\linewidth}
+    \centering
+        \includegraphics[width=0.95\linewidth]{Figures/pth_resolved_(1)_klambda_1_ct_1_ctt_0_cggh_0_cgghh_0.pdf}
+  \end{minipage}
+ \begin{minipage}[b]{0.5\linewidth}
+    \centering
+      \includegraphics[width=0.95\linewidth]{Figures/pth_resolved_(2)_klambda_2.45_ct_1_ctt_0_cggh_0_cgghh_0.pdf}
+  \end{minipage}\hfill
+   \begin{minipage}[b]{0.5\linewidth}
+    \centering
+      \includegraphics[width=0.95\linewidth]{Figures/pth_resolved_(3)_klambda_5_ct_1_ctt_0_cggh_0_cgghh_0.pdf}
+  \end{minipage}\hfill
+  \caption{Higgs boson transverse momenta distributions including all the signal region selection cuts for the HH$\to$4b \ggHH resolved category.}
+  \label{resolvedbbbb}
+\end{figure}
+\begin{figure}[h!]
+  \centering
+  \begin{minipage}[b]{0.5\linewidth}
+    \centering
+      \includegraphics[width=0.95\linewidth]{Figures/pth_1d_vs_3d_(0)_klambda_0_ct_1_ctt_0_cggh_0_cgghh_0.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.5\linewidth}
+    \centering
+        \includegraphics[width=0.95\linewidth]{Figures/pth_1d_vs_3d_(1)_klambda_1_ct_1_ctt_0_cggh_0_cgghh_0.pdf}
+  \end{minipage}
+ \begin{minipage}[b]{0.5\linewidth}
+    \centering
+      \includegraphics[width=0.95\linewidth]{Figures/pth_1d_vs_3d_(2)_klambda_2.45_ct_1_ctt_0_cggh_0_cgghh_0.pdf}
+  \end{minipage}\hfill
+   \begin{minipage}[b]{0.5\linewidth}
+    \centering
+      \includegraphics[width=0.95\linewidth]{Figures/pth_1d_vs_3d_(3)_klambda_5_ct_1_ctt_0_cggh_0_cgghh_0.pdf}
+  \end{minipage}\hfill
+  \caption{Higgs boson transverse momenta distributions including all the signal region selection cuts for the HH$\to$4b \ggHH merged category.}
+  \label{mergedbbbb}
+\end{figure}
+
+Figures \ref{resolvedbbbb} and \ref{mergedbbbb} show the $p^\text{H}_T$ distributions for all $\kappa_{\lambda}$ scenarios in resolved and merged topologies, respectively. All the reweighted distributions were built with the \texttt{ELReweighter} tool, where reasonable agreement is found in all cases. One may notice that the merged regime accesses a tiny fraction of the total cross section, as the example of the SM point, from which the integrated cross section after cuts sums up to $4.3\times 10^{-2}$ out of $\sim31$ fb, as expected for SM at NLO QCD. The ELR prediction for the SM total cross section after cuts is obtained by summing over all bins, yielding $(4.3 \pm 0.1)\times10^{-2}$ fb, therefore matching the SM reference sample within the uncertainties. The comparison between MC and ELR total cross sections in both resolved and merged topologies is shown in Table \ref{tab:cross_sections_fb}, where residual mismatches uncovered by uncertainties are expected, provided that the only uncertainties considered here are those related to the ELR application, as additional systematic variations (e.g., PDF, $\alpha_s$) are not available in the public HEPData.    
+
+
+
+
+
+%\begin{figure}[h!]
+%  \centering
+%  \begin{minipage}[b]{0.5\linewidth}
+%    \centering
+%      \includegraphics[width=1\linewidth]{pthh_1d_vs_3d_0_klambda_0_ct_1_ctt_0_cggh_0_cgghh_0.pdf}
+%  \end{minipage}\hfill
+%  \begin{minipage}[b]{0.5\linewidth}
+%    \centering
+%        \includegraphics[width=1\linewidth]{pthh_1d_vs_3d_1_klambda_1_ct_1_ctt_0_cggh_0_cgghh_0.pdf}
+%  \end{minipage}
+% \begin{minipage}[b]{0.5\linewidth}
+%    \centering
+%      \includegraphics[width=1\linewidth]{pthh_1d_vs_3d_2_klambda_2.45_ct_1_ctt_0_cggh_0_cgghh_0.pdf}
+%  \end{minipage}\hfill
+%   \begin{minipage}[b]{0.5\linewidth}
+%    \centering
+%      \includegraphics[width=1\linewidth]{pthh_1d_vs_3d_3_klambda_5_ct_1_ctt_0_cggh_0_cgghh_0.pdf}
+%  \end{minipage}\hfill
+%  \caption{HH transverse momenta distributions including all the signal region selection cuts for the HH$\to$4b \ggHH resolved category.}
+%  \label{resolvedbbbb}
+%\end{figure}
+
+
+
+\begin{table}[h]
+\centering
+\begin{tabular}{c|c|c|c}
+\hline
+Category & $\kappa_\lambda$ & $\sigma_{\text{MC}}$ (fb) & $\sigma_{\text{ELR}}$ (fb) \\
+\hline
+\multirow{4}{*}{Resolved} 
+& 0 & $3.601\pm0.010$ & $3.595 \pm 0.007$ \\
+& SM & $2.055\pm0.005$ & $2.066 \pm 0.004$ \\
+& 2.45 & $0.844\pm0.006$ & $0.853 \pm 0.002$ \\
+& 5 & $1.622\pm0.007$ & $1.597 \pm 0.005$ \\
+\hline
+\multirow{4}{*}{Merged} 
+& 0 & $0.054\pm0.001$ & $0.054 \pm 0.001$ \\
+& SM & $0.043\pm0.001$ & $0.043 \pm 0.001$ \\
+& 2.45 & $0.033\pm0.001$ & $0.032 \pm 0.001$ \\
+& 5 & $0.024\pm0.001$ & $0.025 \pm 0.001$ \\
+\hline
+\end{tabular}
+\caption{Comparison of MC and ELR cross sections in fb for different values of $\kappa_\lambda$ in the resolved and merged categories, at NLO QCD precision. Uncertainties consider both the covariance of the $A$-coefficients and the statistical error of the reference samples.}
+\label{tab:cross_sections_fb}
+\end{table}
+
+\subsection{Final recommendations for the cross sections}
+\label{uncertainties_theo}
+
+The modeling presented here provides cross sections at NLO QCD precision, thus additional $K$-factors should be applied in order to match the recommended prescriptions discussed in the report \cite{LHCHWG:2026gghh}. As discussed in Ref.~\cite{Grober:2015cwa}, $K$-factors are in general stable under different $\kappa_{\lambda}$ scenarios, therefore SM-derived $K$-factors can be applied to different points in the HEFT space. The recommended cross sections read
+\begin{equation}
+    \sigma_{\text{rec.}}(\sqrt{s})=\sigma_{\text{NNLO}_{\text{FTapprox}}}\times K_3(\sqrt{s})\times K_{\text{EW}}(\sqrt{s}),
+\end{equation}
+for $K_3$ the $\text{N}^3$LO$+\text{N}^3$LL QCD $K$-factor, and $K_{\text{EW}}$ the NLO electroweak $K$-factor. One can convert the ELR result into the FTapprox cross section by using the relation
+\begin{align}
+\sigma_{\text{NNLO}_{\text{FTapprox}}}
+&= K^{\text{SM}}_{\text{NNLO/NLO}}\times\sigma_{\text{ELR}}, \\
+\text{for }K^{\text{SM}}_{\text{NNLO/NLO}}&=\frac{\sigma^{\text{SM}}_{\text{NNLO}_{\text{FTapprox}}}}{\sigma^{\text{SM}}_{\text{NLO}}}=1.10243, \notag
+\end{align}
+with $\sigma^{\text{SM}}_{\text{NLO}}$ and $\sigma^{\text{SM}}_{\text{NNLO}_{\text{FTapprox}}}$ obtained from \cite{LHCHWG:2026gghh}.
+The coupling dependence of this factor has been computed at approximate NNLO~\cite{deFlorian:2021azd}:
+relative to the SM, the ratio of the NNLO and NLO cross sections changes by less than $1\%$ for some couplings and by
+up to $8\%$ (for $c_{2g}$) when one coupling at a time is varied, and by $-6\%$ to $+2\%$ at the shape benchmarks of
+Ref.~\cite{Capozi:2019xsi}. We therefore recommend to assign an uncertainty of $\pm8\%$ to $K^{\text{SM}}_{\text{NNLO/NLO}}$ at
+points away from the SM.
+
+The relevant uncertainties discussed here arise from the covariance matrix extracted from the fit to the $A$-coefficients and from the statistics of the reference sample(s), both of which are inherent to the ELR. Nevertheless, theoretical uncertainties stem from beyond the method but play a crucial role in providing a precise description. For example, the loop of quarks in the \ggHH process makes the \HH modeling sensitive to the choice of the top-quark mass renormalization scheme. While the \texttt{Powheg} setup uses the on-shell scheme, significant deviations can be found when performing the calculations in the $\overline{\text{MS}}$ scheme, thereby leading to large theoretical uncertainties. As these uncertainties are by construction bypassed by our $A$-coefficients, additional recommendations must be taken into account. The full theory uncertainty includes the systematics on the top-scheme, PDF, $\alpha_{s}$, and the the QCD scale. It must be pointed out, however, that the theoretical uncertainties on both inclusive and differential descriptions need extra care in BSM scenarios, since the SM-derived uncertainty bands are not expected to be a precise proxy to the 5D HEFT parameter space as a whole \cite{Baglio:2020wgt}.
+These and additional uncertainty recommendations are discussed in the report \cite{LHCHWG:2026gghh}.
+
+%\begin{figure}[h!]
+%  \centering
+%  \begin{minipage}[b]{0.5\linewidth}
+%    \centering
+%      \includegraphics[width=1\linewidth]{pth_1d_vs_3d_0_klambda_0_ct_1_ctt_0_cggh_0_cgghh_0.pdf}
+%  \end{minipage}\hfill
+%  \begin{minipage}[b]{0.5\linewidth}
+%    \centering
+%        \includegraphics[width=1\linewidth]{pth_1d_vs_3d_1_klambda_1_ct_1_ctt_0_cggh_0_cgghh_0.pdf}
+%  \end{minipage}
+% \begin{minipage}[b]{0.5\linewidth}
+%    \centering
+%      \includegraphics[width=1\linewidth]{pth_1d_vs_3d_2_klambda_2.45_ct_1_ctt_0_cggh_0_cgghh_0.pdf}
+%  \end{minipage}\hfill
+%   \begin{minipage}[b]{0.5\linewidth}
+%    \centering
+%      \includegraphics[width=1\linewidth]{pth_1d_vs_3d_3_klambda_5_ct_1_ctt_0_cggh_0_cgghh_0.pdf}
+%  \end{minipage}\hfill
+%  \caption{Higgs boson transverse momenta distributions including all the signal region selection cuts for the HH$\to$4b ggF merged category.}
+%  \label{mergedbbbb}
+%\end{figure}
+

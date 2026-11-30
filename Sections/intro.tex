@@ -1,0 +1,59 @@
+\section{Introduction}
+\label{sec:intro}
+
+The Standard Model of Particle physics (SM) is currently the most successful theory in describing the laws of our universe, with most experimental observations agreeing with its predictions.
+Nevertheless, some questions remain unanswered in this framework, a remarkable one being the origin of the electroweak symmetry breaking (EWSB) and the masses of elementary particles.
+The Higgs mechanism~\cite{StandardModel67_1,Englert:1964et,Higgs:1964ia,Higgs:1964pj,Guralnik:1964eu,StandardModel67_2,StandardModel67_3} provided an elegant solution to this problem, while predicting the existence of a new boson, the Higgs boson ($\PH$), with a mass that was not predicted by the theory.
+
+The elusive boson was finally found in 2012 by the CMS and ATLAS collaborations~\cite{ATLAS:2012yve,CMS:2012qbp,CMS:2013btf} at the LHC, after searches at previous colliders did not yield such discovery.
+Since then, many properties of this new boson with mass $\mH$ of around 125\GeV have been studied, including but not limited to its precise mass, its spin and CP properties, exact cross section in various production modes, its branching fractions, differential cross sections, and the study of its decays in ever increasing detail.
+Summaries of some of the most recent results can be found in the CMS and ATLAS combination papers~\cite{ATLAS:2022vkf,CMS:2022dwd}, which show incredible agreement with the SM, offering no hints for BSM so far.
+
+%In the pursuit of ever increasing precision in the Higgs sector, one can find one notable exception: Double Higgs and Triple Higgs boson production.\\
+%The Higgs boson potential with a form $V(\Phi^\dagger\Phi) = -\mu^2 \Phi^\dagger\Phi + \lambda (\Phi^\dagger\Phi)^2$ and $\mu^2>0$, $\lambda > 0$, directly leads to trilinear ($\lambda_3$) and quartic ($\lambda_4$) Higgs boson self couplings of the form $\lambda v h^3$ and $\frac{\lambda}{4} v h^4$ after expanding it around its non zero vacuum expectation value $v=|\mu|/\sqrt{\lambda} \approx 246\GeV$ as $\Phi(x)=\nu+h(x)$ with $h(x)$ a scalar field whose excitations yield the Higgs boson $\PH$.
+%While thus directly connected to the underlying Higgs potential and in the SM directly connected to $\mH=\sqrt{2\lambda v^2}$ with $\lambda_3^\text{SM}=\lambda_4^\text{SM}=\lambda=\mH^2/(2\nu^2)$, these crucial SM couplings so far remain unmeasured, offering a potential hiding place for BSM.
+
+In the pursuit of precise measurements in the Higgs sector, one can find a notable exception: the trilinear ($\lambda$) and quartic ($\lambda_4$) Higgs boson self couplings.
+The first can be directly probed by the production of two Higgs bosons (\HH).
+In the SM, the highest \HH cross-section production mode is gluon-gluon fusion (ggF), with a cross-section of about 31\fb/34\fb for a center of mass energy of 13/13.6 \TeV~\cite{Dawson:1998py,Baglio:2018lrj,deFlorian:2013jea,Shao:2013bz,deFlorian:2015moa,Grazzini:2018bsd,Baglio:2020wgt,LHCHWG:2026gghh}, 
+many times larger than the second highest production mode, the vector boson fusion (VBF)~\cite{Baglio:2012np,Frederix:2014hta,Ling:2014sne,Dreyer:2018rfu,Dreyer:2018qbw,Dreyer:2020xaj}.
+This paper is focused on the modeling of the ggF production mode of \HH (\ggHH).
+
+Despite the rarity of this process, both the CMS and ATLAS collaborations have made great strides in measuring it by combining most of the accessible production and decay modes, yielding upper limits on SM \HH of about 2-3 times the SM rate per experiment~\cite{ATLAS:2024ish,CMS_combination}.
+A subsequent combination of measurements from both experiments~\cite{CMS:2026nuu} pushes the limit down to an observed limit of 2.5 times the SM, for an expected sensitivity of 1.7 times the SM prediction in the absence of SM \HH production (and 2.8 assuming the presence of SM \HH production).
+
+If the SM alone is the correct description of nature, \HH production should be observed soon, with recent projections by ATLAS and CMS predicting SM-like \HH production~\cite{ATLAS:2025eii} after about 2\abinv of HL-LHC.
+The final precision on $\lambda$ at the HL-LHC, in the absence of any other BSM effects, is predicted to be in the order of 25-30\% at 3\abinv~\cite{ATLAS:2025eii}.
+The first evidence for \HH will likely occur much earlier, also given that the first LHC Run 3 results, such as the \bbgg search by ATLAS~\cite{ATLAS:2025hhd,ATLAS:2025tkn}, already exceed the performance of the LHC Run 2 results that form the basis of the above projections.
+
+Once the \HH production is observed, if it is close to the SM prediction, the observation will need to be characterized in order to understand the phase space for potential deviations from the SM.
+Deviations of $\lambda$ alone are a rare possibility in nature, as BSM effects in the Higgs potential can lead to modifications of several couplings~\cite{Durieux:2022hbu}. 
+Modifications to the H potential can also drastically change the cross section and topology of \HH production; see, for example~\cite{Carvalho:2015ttv,Capozi:2019xsi}.
+Such effects may either expedite or delay the discovery of \HH production.
+The correct modeling of the signal is crucial for the design of experimental searches and measurements as we approach the sensitivity to the SM \HH production.
+
+%Given current experimental constraints and the wide-spread agreement with the SM, any signs of BSM will likely subtle.
+%% Nooo it is not found yet, so we dont give up. BSM scans should be made anyway as change of couplings change signal topology
+%This however means that with precision of constraints on multi-higgs final states ever increasing and nearing measurement range, the simultaneous study of possible BSM modifications becomes also more interesting and the correct signal modeling for these kind of searches becomes highly important. Searches for BSM \HH are not new, but still developing in their complexity.
+%%% This phrase is for the other report
+The main areas of BSM in \HH production include effective field theories (EFTs) and/or new resonances producing \HH final states, as motivated by several BSM extensions, such as an extended Higgs sector with additional singlets or triplets \cite{Branco:2011iw, Robens:2019kga}, or in the context of warped extra dimensions \cite{Randall:1999ee, Randall:1999vf}, to name a few.
+In this work we assume that BSM effects in the H potential can be described by EFT alone, and address part of the challenging modeling that \HH signals poses on experimental searches with this target.
+The large number of possible BSM effects and their corresponding parameters in EFT makes it impossible to simulate all possible scenarios.
+
+One of the standard approaches for covering the parameter space that describes BSM effects on \HH production, is the so-called Matrix method.
+This is a common technique, used in all ATLAS and CMS analyses searching for \HH (with few exception of some early studies as~\cite{CMS:2016cma}), which in summary, consists in using a finite set of templates with an analytical interpolation to allow for continuous scans in the parameter space. However, the quantity of parameters to be scanned increases as pure BSM effects arise, which raises the number of templates needed to cover the parameter space, especially when NLO QCD corrections are taken into account.
+While the matrix method is explained in more detail in Ref.~\cite{HHMatrix_R5}, the results of this work both assist in identifying the best set of templates for the matrix method and are recommended for constructing the needed templates for the method application, as the number of templates necessary to cover a large set of parameters, as in HEFT, is substantial.
+
+A second approach is needed in the modeling of complex BSM scenarios with finite resources, that is the event-level reweighting (ELR)---sometimes referred to simply as "reweighting".
+The method was first introduced to \HH production in Ref.~\cite{Carvalho:2017vnu}, for HEFT at LO in QCD.
+As simulation tools evolved, subsequent works have further developed the method, including NLO QCD corrections in the cross section description and their effects in kinematic distributions \cite{Buchalla:2018yce,Alasfar:2023xpc,Cadamuro:2025car}.
+While relevant extensions have been made, none of these works cover the very high tail of the \HH invariant mass distribution.
+We have learned that this region is not only important to place constraints in the SM \HH process (see Ref.~\cite{CMS:2026znu}), but also very sensitive to BSM effects for a few production topologies, specially involving pure BSM couplings (see for example~\cite{CMS_combination}). The theory uncertainties on the \HH high-mass tail are large in the SM~\cite{LHCHWG:2026gghh}, and expected to be even larger in the presence of BSM effects as that pushes to larger boost topologies.
+
+In this work we extend the ELR applied to the \ggHH production to both use multiple variables as input and cover the high invariant mass region in the HEFT formalism. %Now that the technique is settled, its application to the Standard Model EFT (SMEFT), including the subleading dimension-6 operators of Ref.~\cite{DiNoi:2024fdz}, is the subject of a dedicated follow-up report~\cite{SMEFT_R5}.
+We focus on the differential description of the process, as it is a direct tool to model BSM effects in complex experimental searches. In contrast to Ref.~\cite{Bär:2968974}, where the single differential (1D) modeling is recommended for $m_{\HH}$, $p_{T,\text{H}_1}$, and $p_{T,\text{H}_2}$, this work focuses on parameterizing the $\ggHH$ cross section in a triple differential (3D) way. The multidimensional approach is recommended for an accurate ELR modeling in the context of applications in experimental analyses.
+%, with the latter being reviewed in a separate report~\cite{HHreweightGudrun}. 
+%Therefore, in order to correctly model the \ggHH signal in the context of BSM physics in experimental searches and measurements, the results of this work should be used in conjunction with that report.
+
+The document is structured as follows: in Sections \ref{EFTframeworks} and \ref{crosssections}, we introduce the EFT frameworks used to describe the \ggHH process and present the parameterization of the corresponding cross sections, respectively. In Sections \ref{eventsimulation} and \ref{extraction scheme}, we describe the event simulation and the fitting strategy of the coefficients needed for the ELR, as well as the binning and the fit convergence. The ELR validation using the fitted coefficients is presented in Sections \ref{validation} and \ref{sec:validation_realistic}, where different reweighting strategies are discussed, as well as a tool for the ELR application. Finally, we conclude in Section \ref{conclusion}.
+

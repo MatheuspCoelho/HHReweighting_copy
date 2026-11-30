@@ -1,0 +1,238 @@
+% =========================================================================
+% SciPost LaTeX template
+% Version 2024-07
+%
+% Submissions to SciPost Journals should make use of this template.
+%
+% INSTRUCTIONS: simply look for the `TODO:' tokens and adapt your file.
+% ========================================================================
+
+\documentclass{SciPost}
+
+% Prevent all line breaks in inline equations.
+\binoppenalty=10000
+\relpenalty=10000
+
+\hypersetup{
+    colorlinks,
+    linkcolor={red!50!black},
+    citecolor={blue!50!black},
+    urlcolor={blue!80!black}
+}
+
+\usepackage[bitstream-charter]{mathdesign}
+\usepackage{heppennames2}
+\usepackage{feynmp-auto}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{multirow}
+\usepackage{booktabs}
+\graphicspath{{Figures/}}
+\definecolor{cat1}{RGB}{87,144,252} % #5790fc
+\definecolor{cat2}{RGB}{248,156,32} % #f89c20
+\definecolor{cat3}{RGB}{228,37,54} % #e42536
+\definecolor{cat4}{RGB}{150,74,139} % #964a8b
+\definecolor{cat6}{RGB}{122,33,221} %#7a21dd
+\urlstyle{same}
+
+% Fix \cal and \mathcal characters look (so it's not the same as \mathscr)
+\DeclareSymbolFont{usualmathcal}{OMS}{cmsy}{m}{n}
+\DeclareSymbolFontAlphabet{\mathcal}{usualmathcal}
+
+\fancypagestyle{SPstyle}{
+\fancyhf{}
+\lhead{\colorbox{scipostblue}{\bf \color{white} ~SciPost Physics Community Reports }}
+\rhead{{\bf \color{scipostdeepblue} ~Submission }}
+\renewcommand{\headrulewidth}{1pt}
+\fancyfoot[C]{\textbf{\thepage}}
+}
+\providecommand{\eprint}[1]{}
+\renewcommand{\eprint}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\input{Definitions}
+\pagestyle{SPstyle}
+
+\begin{center}{\Large \textbf{\color{scipostdeepblue}{
+%%%%%%%%%% TODO: Write your article's title here
+Modeling gluon-fusion Di-Higgs signal in HEFT using event-level reweighting methods: from resolved to boosted topologies\\
+% Effective Reweighting: no jokes in titles (Xanda)
+%%%%%%%%%% END TODO: TITLE
+}}}\end{center}
+
+\begin{center}\textbf{
+%%%%%%%%%% TODO: AUTHORS
+% Write the author list here. 
+% Use (full) first name (+ middle name initials) + surname format.
+% Separate subsequent authors by a comma, omit comma and use "and" for the last author.
+% Mark the corresponding author(s) with a superscript symbol in this order
+% \star, \dagger, \ddagger, \circ, \S, \P, \parallel, ...
+Konstantin Androsov \textsuperscript{1$\parallel$}
+Luca Cadamuro \textsuperscript{2$\star$},
+Antimo Cagnotta \textsuperscript{1$\sharp$},
+Alexandra Carvalho\textsuperscript{3$\dagger$},
+Matheus Coelho\textsuperscript{4$\ddagger$},
+Nicola De Filippis\textsuperscript{5$\circ$},
+Torben Lange\textsuperscript{6$\S$} and
+Pedro G. Mercadante\textsuperscript{4$\P$}
+%%%%%%%%%% END TODO: AUTHORS
+}\end{center}
+
+\begin{center}
+%%%%%%%%%% TODO: AFFILIATIONS
+% Write all affiliations here.
+% Format: institute, city, country
+{\bf 1} Texas A&M University, College Station, Texas, U.S.A 
+\\
+
+{\bf 2} IJCLab - Laboratoire de physique des 2 infinis Irene Joliot-Curie, Paris, France
+\\
+{\bf 3} School of Physics, Peking University, Beijing, China
+\\
+{\bf 4} Center for Natural and Human Sciences, Federal University of ABC (UFABC), Santo André, Brazil
+\\
+{\bf 5} Department of Physics ”M. Merlin”, Politecnico and INFN Bari, Bari, Italy
+\\
+{\bf 6} National Institute of Chemical Physics and Biophysics, Tallinn, Estonia
+%%%%%%%%%% END TODO: AFFILIATIONS
+%%%%%%%%%% TODO: EMAIL
+% Provide email address of corresponding author(s)
+\\[\baselineskip]
+$\parallel$ \href{mailto:konstantin.androsov@cern.ch}{\small konstantin.androsov@cern.ch}\,,\quad
+$\star$ \href{mailto:luca.cadamuro@cern.ch}{\small luca.cadamuro@cern.ch}\,,\quad
+$\sharp$ \href{mailto:antimo.cagnotta@cern.ch}{\small antimo.cagnotta@cern.ch}\,,\quad
+$\dagger$ \href{mailto:alexandra.oliveira@cern.ch}{\small alexandra.oliveira@cern.ch}\,,\quad
+$\ddagger$ \href{mailto:matheus.pereira.coelho@cern.ch}{\small matheus.pereira.coelho@cern.ch}\,,\quad
+$\circ$ \href{mailto:nicola.de.Filippis@cern.ch}{\small nicola.de.Filippis@cern.ch}\,,\quad
+$\S$ \href{mailto:torben.lange@cern.ch}{\small torben.lange@cern.ch}\,,\quad\\
+$\P$ \href{mailto:pedro.mercadante@cern.ch}{\small pedro.mercadante@cern.ch}
+%%%%%%%%%% END TODO: EMAIL
+\end{center}
+
+
+\section*{\color{scipostdeepblue}{Abstract}}
+\textbf{\boldmath{
+Experimental analyses suffer from computational bottlenecks and modeling issues when interpreting EFT models due to the large number of free parameters involved. 
+In this report, we discuss event-level reweighting methods for $\ggHH$ HEFT modeling at NLO QCD, and present new sets of coefficients for the description of differential distributions, allowing for reliable coverage of the parameter space at $\sqrt{s}=13$, $13.6$, and $14$ TeV. 
+This study considers the application of such techniques in realistic phase spaces and provides the \texttt{ELReweighter} tool, with easy integration to ATLAS and CMS analyses.  
+The event-level reweighting is validated in fully resolved and fully boosted realistic \ggHH topologies, and further recommendations are provided for total cross sections.}}
+%%%%%%%%%% TODO: ABSTRACT
+% Write your abstract here.
+
+%The abstract is in boldface, and should fit in 8 lines. It should be written in a clear and accessible style, emphasizing the context, the problem(s) studied, the methods used, the results obtained, the conclusions reached, and the outlook. You can add a table contents, recommended if your paper is more than 6 pages long.
+%%%%%%%%%% END TODO: ABSTRACT
+%}}
+
+\vspace{\baselineskip}
+
+%%%%%%%%%% BLOCK: Copyright information
+% This block will be filled during the proof stage, and finilized just before publication.
+% It exists here only as a placeholder, and should not be modified by authors.
+\noindent\textcolor{white!90!black}{%
+\fbox{\parbox{0.975\linewidth}{%
+\textcolor{white!40!black}{\begin{tabular}{lr}%
+  \begin{minipage}{0.6\textwidth}%
+    {\small Copyright attribution to authors. \newline
+    This work is a submission to SciPost Phys. Comm. Rep. \newline
+    License information to appear upon publication. \newline
+    Publication information to appear upon publication.}
+  \end{minipage} & \begin{minipage}{0.4\textwidth}
+    {\small Received Date \newline Accepted Date \newline Published Date}%
+  \end{minipage}
+\end{tabular}}
+}}
+}
+%%%%%%%%%% BLOCK: Copyright information
+
+
+%%%%%%%%%% TODO: LINENO
+% For convenience during refereeing we turn on line numbers:
+\linenumbers
+% You should run LaTeX twice in order for the line numbers to appear.
+%%%%%%%%%% END TODO: LINENO
+
+%%%%%%%%%% TODO: TOC 
+% Guideline: if your paper is longer that 6 pages, include a TOC
+% To remove the TOC, simply cut the following block
+\vspace{10pt}
+\noindent\rule{\textwidth}{1pt}
+\tableofcontents
+\noindent\rule{\textwidth}{1pt}
+\vspace{10pt}
+%%%%%%%%%% END TODO: TOC
+
+
+%%%%%%%%% TODO: CONTENTS
+% Write your article contents here, starting from first \section.
+
+\input{Sections/intro}
+
+\input{Sections/eft_frameworks}
+
+\input{Sections/eft_reweighting}
+
+\input{Sections/simulation_setup}
+
+\input{Sections/optimizations}
+
+\input{Sections/validation_gen}
+
+\input{Sections/validation_realistic}
+
+\input{Sections/uncertainties}
+
+\input{Sections/conclusion}
+
+\input{Sections/acknowledgements}
+
+\begin{appendix}
+\numberwithin{equation}{section}
+
+%\input{Sections/appendix_inclusive_xsec}
+
+%\input{Sections/appendix_heft_13tev}
+
+%\input{Sections/appendix_heft_136tev}
+
+\input{Sections/appendix_test_samples}
+\input{Sections/appendix_pdf}
+\input{Sections/appendix_results_13tev}
+
+\input{Sections/appendix_performance}
+
+%\input{Sections/appendix_xsec_coefficients}
+
+\input{Sections/appendix_theory_unc_4b}
+
+%\input{Sections/appendix_gghh}
+
+\end{appendix}
+
+
+%%%%%%%%% END TODO: CONTENTS
+
+
+%%%%%%%%%% TODO: BIBLIOGRAPHY
+% Provide your bibliography here. You have two options:
+
+%%% FIRST OPTION
+% Write your entries here directly, following the example below, including:
+% Author(s), Title, Journal Ref. with year in parentheses at the end, followed by the DOI number.
+
+% \begin{thebibliography}{99}
+% \bibitem{1931_Bethe_ZP_71}
+% H. A. Bethe, \textit{Zur Theorie der Metalle. i. Eigenwerte und Eigenfunktionen der linearen Atomkette}, Zeit. f{\"u}r Phys. \textbf{71}, 205 (1931), \doi{10.1007\%2FBF01341708}.
+
+% \bibitem{arXiv:1108.2700}
+% P. Ginsparg, \textit{It was twenty years ago today...}, (arXiv preprint) \doi{10.48550/arXiv.1108.2700}.
+
+% \end{thebibliography}
+
+%%% SECOND OPTION
+% Use your bibtex library, formatted by the SciPost style file.
+
+\bibliography{SciPost_Example_BiBTeX_File.bib}
+
+%%%%%%%%%% END TODO: BIBLIOGRAPHY
+
+
+\end{document}

@@ -1,0 +1,30 @@
+# Local build scratch (contains symlinks; Overleaf/GitHub sync rejects those)
+Diagrams/build/
+Feynman_diagrams/build/
+texmf-var/
+build-local/
+
+# LaTeX intermediates
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.blg
+*.bbl
+*.synctex.gz
+
+# ELR coefficient files. ~50 MB each for the covariances, and they are an output
+# of the reweighting package rather than of this paper: they are distributed with
+# ELReweighter, not from here. Kept locally so the scripts under scripts/ can be
+# rerun, ignored so they are not committed by accident.
+json_files_placeholder/
+Figures/IRLS_*.json
+
+# Editor/session scratch
+copilot_session.txt
+
+# Python bytecode
+__pycache__/
+*.pyc

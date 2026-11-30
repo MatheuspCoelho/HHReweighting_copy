@@ -1,0 +1,133 @@
+%\section{Theory uncertainty in the \texorpdfstring{$\PH\PH\to b\bar{b}b\bar{b}$}{HH to 4b} signal regions}
+%\label{app:theory_unc_4b}
+
+%The realistic validation of Sec.~\ref{sec:validation_realistic} uses the two signal
+%regions of the CMS Run~3 \HH$\to b\bar b b\bar b$ search~\cite{CMS:2026znu}, the
+%resolved and the merged (boosted) topology, which select very different parts of the
+%\mHH spectrum. Since the recommended \ggHH prediction of the LHC Higgs
+%WG4~\cite{LHCHWG:2026gghh} is now provided differentially in \mHH, the theory
+%uncertainty is no longer a single number attached to the total rate: it is a property
+%of the region, and a region sitting at high \mHH does not inherit the inclusive value.
+%This appendix quantifies that difference for the four \klambda points for which the
+%search releases its selections.
+
+%\subsection{Procedure}
+
+%Section~7.5 of Ref.~\cite{LHCHWG:2026gghh} gives the recommended \mHH spectrum bin by
+%bin, together with an uncertainty band obtained from the $7$-point scale variation of
+%the NNLO$_{\text{FTapprox}}$ calculation propagated through the multiplicative $K_3\times K_{EW}$
+%rescaling. We take that band directly from the \texttt{correctionlib} file distributed
+%with the report, and write $r_b^{\pm}$ for the relative up and down variation of bin
+%$b$.
+
+%The inclusive entry is the band of the integrated spectrum, i.e. the bins summed with
+%no selection at all. For a signal region we fold the same band with the generator-level
+%\mHH spectrum of the events the region collects,
+%
+%\begin{equation}
+%  \label{eq:app:folding}
+%  \delta^{\pm}_{\text{region}}
+%  \;=\; \frac{\sum_b N_b \, \bigl(1 + r_b^{\pm}\bigr)}{\sum_b N_b} \;-\; 1 \,,
+%\end{equation}
+%
+%where $N_b$ is the yield the region collects from bin $b$, taken from the events that
+%pass the published selections. The uncertainty of a region is therefore an
+%acceptance-weighted average of the differential band, and it differs from the inclusive
+%number only through the shape of $N_b$.
+
+%The events are the same ones used in Sec.~\ref{sec:validation_realistic}, and the
+%calculation is performed by the script \texttt{scripts/theory\_unc\_4b/} released with
+%this report.
+
+%\subsection{Results}
+
+%\begin{table}[htbp]
+%  \centering
+  %% Hardcoded so the document builds without scripts/. Regenerate with
+  %% scripts/theory_unc_4b/theory_unc_4b.py once the correctionlib file of
+  %% Ref. [LHCHWG:2026gghh] Sec. 7.5 is in report5/root_files_4b/, and paste the
+  %% body of theory_unc_4b_table.tex here.
+  %\begin{tabular}{lccc}
+  %\toprule
+  %$\klambda$ & Inclusive & Resolved & Boosted \\
+  %\midrule
+  %$0$    & \textcolor{red}{TBD} & \textcolor{red}{TBD} & \textcolor{red}{---} \\
+  %$1$    & \textcolor{red}{TBD} & \textcolor{red}{TBD} & \textcolor{red}{TBD} \\
+  %$2.45$ & \textcolor{red}{TBD} & \textcolor{red}{TBD} & \textcolor{red}{TBD} \\
+  %$5$    & \textcolor{red}{TBD} & \textcolor{red}{TBD} & \textcolor{red}{---} \\
+  %\bottomrule
+  %\end{tabular}
+  %\caption{Relative theory uncertainty (in \%, up over down) on the \ggHH yield at
+    %$\sqrt{s}=13$~TeV, inclusively and in the two signal regions of
+    %Ref.~\cite{CMS:2026znu}, obtained by folding the differential band of
+    %Ref.~\cite{LHCHWG:2026gghh} with the \mHH spectrum of each region as in
+    %Eq.~\eqref{eq:app:folding}. Only the \mHH-dependent component --- the scale
+    %variation, worth $^{+2.11}_{-4.98}\%$ inclusively --- is shown, as it is the only
+    %one the recommendation provides differentially. The remaining components are flat
+    %in \mHH and apply unchanged to every column: the top quark mass scheme uncertainty,
+    %$^{+5}_{-16}\%$, which Ref.~\cite{LHCHWG:2026gghh} explicitly excludes from the
+    %differential band, the theoretical uncertainty from missing finite top quark mass
+    %effects, $0.14\%$, and the combined PDF$\,+\,\alpha_S$ uncertainty, $2.47\%$. The
+    %\klambda values other than unity use the band derived for the SM, as discussed in
+    %the text. \textcolor{red}{The two blank boosted entries are not a physics
+    %statement: \texttt{merged\_klambda\_0} has an unreadable \texttt{h1\_eta} branch in
+    %the released files and \texttt{merged\_klambda\_5} is not part of the release.}}
+  %\label{tab:app:theory_unc_4b}
+%\end{table}
+
+%The resolved region reproduces the inclusive band closely, which is expected: it
+%accepts events from threshold upwards and its \mHH distribution is not far from the
+%inclusive one, with a mean of about $540$~GeV at the SM point. The boosted region is
+%the interesting case. It selects a mean \mHH close to $1$~TeV, roughly twice the
+%resolved value, and it therefore samples the part of the spectrum where the scale
+%variation is largest. Folding the band with that spectrum gives a visibly larger
+%uncertainty than the inclusive number --- the region pays for its high-\mHH acceptance
+%with a theory uncertainty that the inclusive recommendation would understate. A further
+%caveat applies to the boosted region alone: a few percent of its yield falls beyond the
+%last bin of the recommended spectrum, where the band has to be extrapolated by clamping
+%to the last bin rather than evaluated.
+
+%\subsection{On using the SM band at all \texorpdfstring{\klambda}{kappa\_lambda}}
+%\label{app:theory_unc_4b:approx}
+
+%The differential band of Ref.~\cite{LHCHWG:2026gghh} is derived for the Standard Model.
+%Applying it at $\klambda\neq1$ assumes that the relative scale uncertainty of a given
+%\mHH bin is a property of the QCD dynamics at that invariant mass rather than of the
+%Born-level coupling structure that populates it. The procedure of
+%Eq.~\eqref{eq:app:folding} is not blind to \klambda --- the yields $N_b$ are those of
+%the \klambda point in question, so the part of the \klambda dependence that comes from
+%the spectrum moving is retained. What is assumed away is the change of $r_b^{\pm}$
+%itself at fixed \mHH.
+
+%That residual is not negligible, and its size can be read off the only public statement
+%of how the band moves with the coupling: the inclusive parametrisation of
+%Ref.~\cite{Baglio:2020wgt}, which combines the scale and top-mass-scheme uncertainties
+%into an explicit function of \klambda at $13$~TeV and is the parametrisation used by the
+%CMS Run~2 \HH combination. Relative to the corresponding cross section
+%$\sigma(\klambda)=70.39-50.41\,\klambda+11.06\,\klambda^2$~fb, it gives
+%$^{+5.6}_{-21.8}\%$ at $\klambda=1$, $^{+8.8}_{-18.1}\%$ at $\klambda=0$,
+%$^{+6.1}_{-25.5}\%$ at $\klambda=2.45$ and $^{+17.8}_{-13.2}\%$ at $\klambda=5$. The
+%band therefore not only changes in size by a factor of a few across the range, it
+%changes in character: at $\klambda=5$ the asymmetry reverses, the upward variation
+%becoming the larger of the two.
+
+%Two features drive this. Near $\klambda\simeq2.4$ the triangle and box amplitudes cancel
+%and the cross section passes through its minimum, so any absolute variation of the rate
+%becomes a large relative one; this is the region where the SM-derived band is least
+%reliable and where Table~\ref{tab:app:theory_unc_4b} should be read as a lower bound.
+%At large \klambda the triangle contribution dominates, the process becomes effectively a
+%one-scale $s$-channel Higgs exchange, and its perturbative behaviour --- and hence the
+%sign structure of the scale variation --- is simply not that of the SM interference
+%pattern.
+
+%We nevertheless quote the SM-derived numbers, for two reasons. First, the differential
+%information exists only for the SM, so any \klambda-dependent differential band would
+%have to be invented rather than taken from the recommendation. Second, the quantity the
+%table is meant to convey is the difference between the resolved and boosted regions at
+%fixed \klambda, and that difference is driven by the \mHH acceptance, which is treated
+%correctly. The absolute normalisation of each column, on the other hand, should be
+%combined with the \klambda-dependent inclusive band above when a total rate uncertainty
+%is needed, and a \klambda-dependent differential recommendation remains the missing
+%ingredient. \textcolor{red}{This is worth raising with WG4: the differential band is
+%now the input experiments fold with their acceptance, and for EFT interpretations it is
+%needed away from the SM point.}

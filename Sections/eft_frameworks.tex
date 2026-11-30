@@ -1,0 +1,41 @@
+\section{ggHH production in HEFT}
+\label{EFTframeworks}
+Instead of dealing with the vastness of possible extensions to the SM, the EFT approach assumes that the specific structure of any BSM physics can be integrated out, leaving effective couplings that are accessible at the currently tested energy scales. In this way, a large theory space can be constrained by placing bounds on effective couplings that represent the low-energy effects of new physics in collider data. Two frameworks are commonly used in this context: Higgs Effective Field Theory (HEFT)---to which this report is devoted---and Standard Model Effective Field Theory (SMEFT)~\cite{Buchalla:2018yce, Heinrich:2022huh}. In the former, the Higgs boson is treated as a generic scalar singlet, where EWSB is non-linearly realized, and the EFT expansion is organized in terms of chiral dimensions. In the latter, the Higgs boson is treated as part of an $SU(2)$ doublet, with the same quantum numbers as in the SM. The EWSB is assumed to be linearly realized, leading to a more constrained description of BSM effects in the Higgs sector, with the EFT expansion expressed as a power series in $1/\Lambda$ according to canonical dimensions.
+
+%1806.05162 Two frameworks are commonly used in this context: Higgs Effective Theory (HEFT) and Standard Model Effective Theory (SMEFT).
+
+%Two main EFT formalisms are usually considered in the literature and in this paper: Higgs effective theory (HEFT) and Standard Model effective theory (SMEFT).
+%In the first one, the Higgs boson is treated as a generic scalar singlet, with no assumptions on its nature and its role in EWSB, allowing for a more general description of BSM effects in the Higgs sector.
+%In the second one, the Higgs boson is treated as part of an $SU(2)$ doublet, with the same quantum numbers as in the SM, and the EWSB is assumed to be linearly realized, leading to a more constrained description of BSM effects in the Higgs sector.
+
+%While SMEFT one is more realistic in the sense that it is more likely to be the correct description of nature.
+%HEFT is more general and can capture a wider range of BSM effects, making it a useful tool for experimental searches.
+%In HEFT, topology effects from couplings that are correlated in SMEFT are not in HEFT making it a perfect playground for designing experimental analyses with regions that target specific BSM effects from different Feynman diagrams.
+
+For the HEFT Lagrangian we follow the notation of~\cite{Buchalla:2018yce}. 
+For completeness, the part of the HEFT Lagrangian relevant for \ggHH is given by:
+\begin{equation}
+    \mathcal{L}_{\text{HEFT}}^{\HH}
+    =-m_\PQt\left(c_\PQt\frac{\text{H}}{v}+c_{2}\frac{\text{H}^2}{v^2}\right)\PAQt\PQt-c_{\text{HHH}}\frac{m_\text{H}^2}{2v}\text{H}^3+\frac{\alpha_s}{8\pi}\left(c_{\Pg}\frac{\text{H}}{v}+c_{2\Pg}\frac{\text{H}^2}{v^2}\right)G^a_{\mu\nu}G^{a,\mu\nu}.
+    \label{eq:heftL}
+\end{equation}
+Here, $c_{\text{HHH}},\,c_\PQt,\,c_{2},\,c_\Pg$ and $c_{2\Pg}$ correspond to the effective Higgs self-coupling, and respectively to the couplings between: Higgs boson and top quarks; two Higgs bosons and top quarks; Higgs boson and gluons; two Higgs bosons and gluons. In the SM, $\,c_{2}=c_\Pg=c_{2\Pg}=0$, and $c_{\text{HHH}}=c_t=1$. We will refer to the latter two in terms of the kappa framework\footnote{The kappa framework is a subset of HEFT where only the couplings of the SM are modified by a multiplicative factor, with no new couplings introduced.}\cite{LHCHiggsCrossSectionWorkingGroup:2012nn}, with $\kappa_\lambda=c_{\text{HHH}}=\lambda/\lambda^{\text{SM}}$ and $\kt=c_t=y_\PQt/y_\PQt^\text{SM}$, where $\lambda^{\text{SM}}=m_\text{H}^2 /(2 v^2)\approx0.13$ and $y^{\text{SM}}_t=\sqrt{2}\,m_t/v\approx1$ are the SM prediction for the Higgs trilinear self-coupling and the Yukawa coupling to the top quark.
+These HEFT couplings and their corresponding leading order diagrams for \ggHH can be seen in Figure~\ref{fig:feymnhh}. 
+
+
+Other new physics scenarios that can affect the H potential and the \HH production may arise from electroweak (EW) corrections on this process, due to the Higgs quartic coupling self-interaction (see for example Refs. \cite{Bizon:2018syu,LHCHWG:2026multiH}). In this case, the nature of the corrections depends on the BSM scenario being considered. These corrections can in principle be differentially modeled using the ELR method described in this work, however they are left for future studies.
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\linewidth]{Figures/hh_diagrams.pdf}
+    \caption{Leading order Feynman diagrams contributing to \ggHH production, with the HEFT couplings that affect each of them highlighted. The first row shows the diagrams that are also present in the SM, while the last two rows show the pure-BSM topologies that are unique to the EFT extension.}
+    \label{fig:feymnhh}
+\end{figure}
+
+In summary, HEFT is characterized by a high-dimensional parameter space that needs to be constrained.
+Due to interference effects, variations of these couplings do not only change the corresponding \HH cross section massively, but also influence the kinematics of the \HH final states in a non-trivial manner, as seen in several previous studies\cite{Carvalho:2015ttv,Capozi:2019xsi,Englert:2025xrc}.
+
+
+%HEFT or sometimes also refereed to as non-linear chiral electro weak Lagrangian is a non-linear EFT with a light SM like Higgs boson, featuring anomalous Higgs couplings as the leading source of new physics in the electroweak sector~\cite{Buchalla:2018yce}.%1806.05162 /  2304.01968
+

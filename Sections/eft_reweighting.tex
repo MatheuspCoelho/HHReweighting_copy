@@ -1,0 +1,85 @@
+\section{$A$-coefficients parameterization and ELR for HEFT}
+\label{crosssections}
+
+
+The ELR method consists of parameterizing the HH cross section in terms of the different coupling combinations appearing in the squared matrix element, and then by defining weights that can be applied to a given reference sample (e.g. the SM) to describe any scenario spanned by the EFT parameter space.
+This description can be done in terms of the total cross section, or differentially as a function of some phase-space variables of interest ($\xi$).
+
+The HEFT differential cross section at NLO QCD can be written as in Eq.~\eqref{eq:heft}. The first 15 combinations come from leading order contributions as shown in Figure \ref{fig:feymnhh}, and the remaining eight contributions arise from corrections at NLO QCD as described in Ref. \cite{Buchalla:2018yce}.
+The index $j$ accounts for the corresponding bin in a given phase-space variable---or set of variables.
+The $A$-coefficients encode the dynamics of each contribution in the squared matrix element, and once known, allow us to obtain the differential cross section for any point in the EFT space fixed by $\mathbf{c}^{\text{HEFT}}=\{\kappa_{\lambda}, \kappa_{t}, c_{2},c_{g}, c_{2g}\}$ via this analytical formula.
+
+
+\begin{equation}\label{eq:heft}
+\renewcommand{\arraystretch}{1.4}
+\begin{split}
+\frac{d}{d\xi}\sigma^j_{\ggHH}(\mathbf{c}^{\text{HEFT}}) &=
+\begin{pmatrix} A^j_1 \\ A^j_2 \\ A^j_3 \end{pmatrix}^{\!\!\top}
+\begin{pmatrix} \kappa_t^4 \\ \kappa_{\lambda}\kappa_t^3 \\ \kappa_{\lambda}^2 \kappa_t^2  \end{pmatrix}
++
+\begin{pmatrix} A^j_4 \\ A^j_5 \\ A^j_6 \end{pmatrix}^{\!\!\top}
+\begin{pmatrix} \kappa_t^2 c_2 \\ \kappa_{\lambda}\kappa_t c_2 \\ c_2^2 \end{pmatrix} \\[4pt]
+&+
+\underbrace{
+\begin{pmatrix}
+A^j_7 \\ A^j_8 \\ A^j_9 \\ A^j_{10} \\ A^j_{11} \\ A^j_{12} \\ A^j_{13}
+\end{pmatrix}^{\!\!\top}
+\begin{pmatrix}
+c_{2g}^2 \\
+\kappa_t^2 c_{2g} \\
+\kappa_{\lambda}c_g\, c_{2g} \\
+\kappa_{\lambda}\kappa_t\, c_{2g} \\
+\kappa_{\lambda}\kappa_t^2 c_g \\
+\kappa_{\lambda}^2 c_g^2 \\
+\kappa_{\lambda}^2\kappa_t\, c_g 
+\end{pmatrix}
++
+\begin{pmatrix}
+A^j_{14} \\ A^j_{15}
+\end{pmatrix}^{\!\!\top}
+\begin{pmatrix}
+c_2\, c_{2g} \\
+\kappa_{\lambda} c_2\, c_g 
+\end{pmatrix}
+}_{\text{LO}} \\[4pt]
+&+
+\underbrace{
+\begin{pmatrix}
+A^j_{16} \\ A^j_{17} \\ A^j_{18} \\ A^j_{19} \\ A^j_{20} \\ A^j_{21}
+\end{pmatrix}^{\!\!\top}
+\begin{pmatrix}
+c_g^2 c_{2g} \\
+\kappa_t\, c_g\, c_{2g} \\
+\kappa_t^2 c_g^2 \\
+\kappa_t^3 c_g \\
+\kappa_{\lambda} c_g^3 \\
+\kappa_{\lambda} \kappa_t\, c_g^2
+\end{pmatrix}
++
+\begin{pmatrix}
+A^j_{22} \\ A^j_{23}
+\end{pmatrix}^{\!\!\top}
+\begin{pmatrix}
+c_2\, c_g^2 \\
+\kappa_t\, c_2\, c_g
+\end{pmatrix}
+}_{\text{NLO}}\\
+&=Poly(\mathbf{c}^{\text{HEFT}}, \mathbf{A}^j),
+\end{split}
+\end{equation}
+By knowing all $A$'s, one can reweight an event of the SM sample, for instance, to any point in the five-dimensional space:
+\begin{equation}\label{reweightformula}
+w(\mathbf{c}^{\text{HEFT}}_i)=\frac{Poly(\mathbf{c}^{\text{HEFT}}_i, \mathbf{A}^j)}{Poly(\mathbf{c}_{\text{SM}}, \mathbf{A}^j)}w(\mathbf{c}_{\text{SM}}),
+\end{equation}
+for $w(\mathbf{c}_{\text{SM}})$ the MC weight for the SM point identified as $\{\kappa_{\lambda}=1, \kappa_{t}=1, c_{2}=c_{g}= c_{2g}=0\}$.
+This method allows us to build the differential of any variable of interest, not being restricted to the set of phase-space variables used to extract the formula. Any reference point can be used as reference, including the combination of multiple samples, as discussed in the upcoming sections. %differential distributions for any variable $\Omega$, beyond the set of variables $\xi$ used to extract the formula.
+
+%In the following we adhere to a truncation choice with SM + linear (leading + subleading) + quadratic (leading) corresponding to the choice of $\textsc{includesubleading}==1$ + (b) in \texttt{POWHEG-BOX-V2}. 
+%In \texttt{POWHEG-BOX} further  $c_{QQ}^{(1)}$ and $c_{\PQt\PQt}$ are combined to a single operator $c_{QQ\PQt\PQt}$. To further simplyfy we are using the common convention of $c_{\PH,kin}=c_{\PH\Box}-\frac{1}{4}c_{\PH D}$ reducing the number of operators from 11 to 9, leading to the following parametrization:
+
+
+% I would also comment this part. I don't think it fits here. If we want to stress the importance of estimating the total cross sectio I think there are better way to do.
+
+%In addition to this differential approach, where the ELR procedure is implemented, we have also investigated an inclusive approach to  the $A$-coefficients. This is particularly useful to provide the total cross section in the EFT space, since this parametrization does not depend on the choice of kinematic variables or the impact of NLO effects on the distributions.   
+
+%Aside from the differential approach, inclusive $A$-coefficients are particularly useful in modeling the total cross section $\sigma^{\text{NLO}}_{\ggHH}(\mathbf{c}_i)$. As they are not sensitive either to the choice of kinematic variables or to the impact of NLO effects on the distributions, they naturally provide a solid and statistically stable modeling of the total cross section in the EFT space as a whole.

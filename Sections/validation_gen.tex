@@ -1,0 +1,76 @@
+\section{Validation on generator-level}
+\label{validation}
+In order to comprehend the signal modeling provided by the ELR method, as well as its limitations and the necessary prescriptions for applications in realistic phase spaces, it is necessary to investigate the formula's performance at generator-level---where "generator-level" here implies the absence of any selection on the MC quantities. In light of that, here we also present a statistical measure to compare different ELR strategies using our test-samples. For testing purposes only, we have also derived 1D-$m_{\HH}$ $A$-coefficients using the same fit and $m_{\HH}$ binning as indicated in Table~\ref{binedge}.
+
+%\subsection{Validation on generator-level}
+%\begin{figure}
+%    \centering
+%    \includegraphics[width=1\linewidth]{xsec_ratios_all.pdf}
+%    \caption{The ratio between the MC-truth and the cross sections obtained from the $A$-coefficients is shown for all test-samples. The underestimation seen in the cross sections from the 3D coefficients is due to the bias present in the .}
+%    \label{totalxsecs}
+%\end{figure}
+
+
+%Figure \ref{totalxsecs} shows an overview of the ratio between the total cross sections provided by the \texttt{POWHEG} test-samples in HEFT and SMEFT, and those predicted by the inclusive, 1D, and 3D coefficients. As expected, the inclusive formula is quite reliable, while the 1D coefficients also give a very good modeling for the total cross section. The 3D approach, conversely, deviates from the central value by roughly $\sim2.5\%$, as a consequence of the remaining bias contained in the cWLS fit. 
+
+The first validation consists in checking the raw polynomials and see if they provide a meaningful description of the differential shapes. The overall modeling is reliable and stable across the parameter space, as can be seen in Figure \ref{genlevelmhh} for two of the test-samples. The test-samples indices correspond to those presented in Table \ref{tab:heft_test_samples}. It can be noticed that both 1D and 3D descriptions provide a very similar and solid result for the $m_{\HH}$ distributions.
+
+
+
+
+A crucial test using raw MC information consists of investigating distributions beyond the set of variables used in the formula extraction, $\xi$. The $p^{\text{H}}_T$ variable is of natural interest, as it plays an important role in experimental analyses. Since this variable is not included in our basis, we necessarily need to use a sample as reference, and then use Equation \eqref{reweightformula} to reproduce the desired EFT point. This introduces a new layer to the discussion: what reference sample should be chosen? SM is intuitively a good candidate. However, SM has few events in the high-mass, which is potentially translated to instability and mismodeling of other variables, for instance. A reliable strategy is to choose a basis of samples that is statistically stable across different phase space regions and that embeds---at least partially---the diverse kinematics allowed by the EFT space. Following this criteria, a set of six points is selected from our test-samples (see Appendix \ref{samples}) and are used as reference. For a given target point, we combine the basis samples in a per bin inverse-variance weighted average.
+
+
+
+
+
+Figure \ref{genlevelpth} compares the 1D and 3D formulas for two of the test-samples, using the SM and multiple samples as input, as well as the latest 3D coefficients found in the literature \cite{Cadamuro:2025car}. The 3D ELR is expected to outperform the 1D-$m_{\HH}$ one in the $p^\text{H}_T$ distribution, as $p^\text{H}_T$ is a function of multiple kinematical variables and therefore it is better mapped by the 3D coefficients. It is noticeable the fine-tuning achieved with the 3D multi-ref strategy.
+
+To quantify the performance of a given ELR strategy, we use all our test samples and combine a global chi-squared with a normality check---in the spirit of a Kolmogorov-Smirnov (K-S) test. We have, then,
+\begin{equation}
+    \begin{split}
+        &\chi^2=\frac{1}{N_\text{samples}N_\text{bins}}\sum^{N_\text{samples}}_{k}\sum^{N_\text{bins}}_j\:\frac{(r_{k,j}-s_{k,j})^2}{\sigma^2_{k,j}},\\
+    \end{split}
+    \label{chi}
+\end{equation}
+where $r_{k,j}$ and $s_{k,j}$ denote the ELR prediction and the MC truth, respectively, for the test-sample $k$ in the bin $j$. Poissonian and $A$-coefficients propagated uncertainties\footnote{Although bypassed here, theoretical uncertainties are discussed in Section \ref{uncertainties_theo}.} are considered in $\sigma_{k,j}$. We also write the pulls as
+\begin{equation}
+    p_{k,j}=\frac{r_{k,j}-s_{k,j}}{\sigma_{k,j}}.
+\end{equation}
+The normality test consists of analyzing the pull distribution and checking how close it is to a standard normal distribution, $\mathcal{N}(0,1)$. The presence of skewness in this distribution indicates whether the ELR formula tends to underestimate or overestimate the results. In this sense, the $\chi^2$ provides a global metric to examine the overall agreement between reweighted and MC-generated samples, while the pull distribution helps us to identify mismodeling in the shapes. Ideally, a good ELR scheme yields $\chi^2 \sim 1$, pull distribution with mean $\mu \sim 0$, and standard deviation $\sigma\sim 1$. Figure \ref{stats} exhibits the statistical parameters computed from each method, with our 3D multi-ref approach showing the best results. Similar conclusions can be made based on the results at $\sqrt{s}=13$ and $14$ TeV (see Appendix \ref{HEFT13tev}).
+
+
+\begin{figure}[t]
+  \centering
+  \begin{minipage}[b]{0.5\linewidth}
+    \centering
+        \includegraphics[width=1\linewidth]{Figures/poly_3d_vs_1D_30_klambda_0.90289169058941_ct_0.6482248201950507_ctt_-0.39962732529591444_cggh_0.4111231747924143_cgghh_0.630018659788947.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.5\linewidth}
+    \centering
+      \includegraphics[width=1\linewidth]{Figures/poly_3d_vs_1D_31_klambda_0.9624863382784237_ct_0.8023776673128763_ctt_-0.23188488278633174_cggh_0.9697499827849638_cgghh_0.5473765828862951.pdf}
+  \end{minipage}\hfill
+  \caption{Parton-level truth $m_{\HH}$ distributions given by both 1D and 3D polynomials in HEFT. Notice that both descriptions are 1D for $m_{\HH}\geq\:1000$ GeV.}
+  \label{genlevelmhh}
+\end{figure}
+\begin{figure}[]
+\raggedright
+  \begin{minipage}[b]{0.5\linewidth}    \includegraphics[width=1.07\linewidth]{Figures/pth_1d_vs_3d_Luca_38_klambda_1.649038390891753_ct_1.2442270761781922_ctt_0.2119053772633111_cggh_0.32947152639201044_cgghh_0.3547504465243245.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.5\linewidth} \includegraphics[width=1.07\linewidth]{Figures/pth_1d_vs_3d_Luca_48_klambda_3.4500278632299892_ct_1.3610433906181258_ctt_0.6873681259424123_cggh_-0.21273796783325427_cgghh_-0.6070623447989187.pdf}
+  \end{minipage}\hfill
+  \caption{Parton-level truth $p^\text{H}_{T}$ distributions reweighted from the SM using both the 1D and 3D formulas (blue and red), as well as the multi-reference approach using the 3D coefficients (green). The magenta distribution corresponds to the latest 3D coefficients found in the literature \cite{Cadamuro:2025car}, where we have also applied the same multi-ref approach.}
+  \label{genlevelpth}
+\end{figure}
+\begin{figure}[t]
+    \centering    \includegraphics[width=1\linewidth]{Figures/covpulls_pth_1d3d_FORTEST_plot_multiref_LUCACOMP_new_IRLS_FINAL_smcorrect_noweighted.pdf}
+    \caption{Pulls obtained with all test samples in all $p^\text{H}_T$ bins in HEFT. We show the mean ($\mu$) calculated from all pulls and its corresponding error, given by $\sigma/\sqrt{N}$, where $N = N_{\text{samples}} \times N_{\text{bins}}$ is the total number of pulls, and $\sigma$ is the standard deviation of the pulls. The global chi-squared is given by Equation \eqref{chi}.}
+    \label{stats}
+\end{figure}
+
+%This also explains why the 3D formula outperforms the 1D approach in this context, as the former allows us to keep track of the nonlinear effects introduced by the cuts. To exemplify this, suppose an analysis employs cuts on the final-state jets' $p_T$, requiring them to be above a given threshold. Naturally, when using the 3D formula, this will cause more events to receive weights associated with higher values of the $p^{hh}_T$ binning, in contrast to the generator-level case. On the other hand, the 1D formula is, by construction, insensitive to this.
+
+
+
+
+

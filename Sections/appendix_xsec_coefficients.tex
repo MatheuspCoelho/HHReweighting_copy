@@ -1,0 +1,131 @@
+\section{Total cross section coefficients}
+\label{app:xsec_coefficients}
+
+The coefficients released with this report are differential: one set of $23$
+$A$-coefficients per cell of the $(p_T^{\PH\PH}, \theta^{*}, \mHH)$ grid, together with
+the $23\times23$ covariance of the fit in that cell. Integrating
+Eq.~\eqref{eq:heft} over the grid gives the parameterisation of the total cross
+section, whose coefficients are simply the sums over cells,
+
+One feature of the grid has to be respected when performing that sum. Above
+$\mHH=1$~TeV the event yield no longer supports a fit in three variables, and the
+parameterisation there is one dimensional: a single fit in \mHH{} is performed and its
+result is written into each of the $36$ $(p_T^{\PH\PH}, \theta^{*})$ cells. Those cells
+are copies of one another, not independent measurements, so a single one of them must be
+taken for each such bin --- summing over all $36$ would count the high-\mHH{} region
+thirty-six times over. The sum below therefore runs over $30$ bins $\times$ $36$ cells
+below $1$~TeV and over $10$ single cells above it. The script verifies the split rather
+than assuming it, by checking that the cells of a given bin genuinely differ below the
+threshold and agree to within solver noise above it.
+%
+\begin{equation}
+  \label{eq:app:sum}
+  A_i^{\text{tot}} = \sum_{\text{cells}} A_i^{\text{cell}}\,,
+  \qquad
+  \mathrm{Cov}^{\text{tot}} = \sum_{\text{cells}} \mathrm{Cov}^{\text{cell}}\,,
+  \qquad
+  \delta A_i^{\text{tot}} = \sqrt{\mathrm{Cov}^{\text{tot}}_{ii}}\,.
+\end{equation}
+%
+The second relation treats the cells as statistically independent. They are
+disjoint sets of events, each fitted on its own, so the leading statistical
+fluctuation is indeed uncorrelated between them; what it misses is that every cell
+is fitted against the same basis samples, so a fluctuation in the normalisation of
+one basis point displaces all cells coherently. The uncertainties quoted below are
+therefore the fit uncertainty of the summed coefficients, and are not the full
+uncertainty on a predicted cross section --- for which the theory uncertainty of
+App.~\ref{app:theory_unc_4b} dominates by orders of magnitude in any case.
+
+Table~\ref{tab:app:xsec_coefficients} gives the result for the two centre-of-mass
+energies covered by this report. The rows follow the numbering of
+Eq.~\eqref{eq:heft} and each is labelled by its monomial, so the table can be read
+without reference to the internal ordering of the released files.
+\textcolor{red}{Note for the co-authors: the JSON files store the coefficients in
+the POWHEG/CMS ordering, which is not the ordering of Eq.~\eqref{eq:heft}. The two
+are a bijection of the same $23$ monomials and the map is applied by the script,
+but the released files should carry the convention explicitly --- at present
+nothing in them states it.}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  %% Hardcoded on purpose: this table is the result of the report, not a build
+  %% artefact, and inlining it keeps the document self-contained -- it built
+  %% without the numbers when scripts/ was not yet in the repository. The rows
+  %% follow the ordering of Eq.~\eqref{eq:heft}, verified monomial by monomial.
+  %% Regenerate with scripts/xsec_coefficients/xsec_coefficients.py and paste the
+  %% body of xsec_coefficients_table.tex here if the coefficients change.
+  \begin{tabular}{llrr}
+  \toprule
+   & & \multicolumn{2}{c}{$A_i$ [fb]} \\
+  \cmidrule(lr){3-4}
+  $i$ & Monomial & $13$~TeV & $13.6$~TeV \\
+  \midrule
+  $1$ & $\kappa_t^4$ & $61.707 \pm 0.0091$ & $68.22 \pm 0.01$ \\
+  $2$ & $\kappa_\lambda\kappa_t^3$ & $-42.962 \pm 0.0068$ & $-47.348 \pm 0.0076$ \\
+  $3$ & $\kappa_\lambda^2\kappa_t^2$ & $9.279 \pm 0.0017$ & $10.205 \pm 0.0019$ \\
+  $4$ & $\kappa_t^2 c_2$ & $-256.34 \pm 0.033$ & $-283.97 \pm 0.037$ \\
+  $5$ & $\kappa_\lambda\kappa_t c_2$ & $90.72 \pm 0.014$ & $100.2 \pm 0.016$ \\
+  $6$ & $c_2^2$ & $313.75 \pm 0.044$ & $349.08 \pm 0.049$ \\
+  $7$ & $c_{2g}^2$ & $351.73 \pm 0.049$ & $396.09 \pm 0.056$ \\
+  $8$ & $\kappa_t^2 c_{2g}$ & $-162.31 \pm 0.036$ & $-178.65 \pm 0.04$ \\
+  $9$ & $\kappa_\lambda c_g c_{2g}$ & $88.47 \pm 0.015$ & $97.84 \pm 0.016$ \\
+  $10$ & $\kappa_\lambda\kappa_t c_{2g}$ & $78.22 \pm 0.015$ & $86.24 \pm 0.017$ \\
+  $11$ & $\kappa_\lambda\kappa_t^2 c_g$ & $-35.185 \pm 0.0082$ & $-38.671 \pm 0.0092$ \\
+  $12$ & $\kappa_\lambda^2 c_g^2$ & $9.809 \pm 0.0016$ & $10.782 \pm 0.0018$ \\
+  $13$ & $\kappa_\lambda^2\kappa_t c_g$ & $18.033 \pm 0.0028$ & $19.809 \pm 0.0031$ \\
+  $14$ & $c_2 c_{2g}$ & $449.1 \pm 0.074$ & $497.6 \pm 0.084$ \\
+  $15$ & $\kappa_\lambda c_2 c_g$ & $78.21 \pm 0.013$ & $86.2 \pm 0.015$ \\
+  $16$ & $c_g^2 c_{2g}$ & $3.21 \pm 0.014$ & $3.61 \pm 0.016$ \\
+  $17$ & $\kappa_t c_g c_{2g}$ & $0.72 \pm 0.03$ & $0.84 \pm 0.034$ \\
+  $18$ & $\kappa_t^2 c_g^2$ & $-0.762 \pm 0.0064$ & $-0.837 \pm 0.0072$ \\
+  $19$ & $\kappa_t^3 c_g$ & $-0.19 \pm 0.011$ & $-0.21 \pm 0.012$ \\
+  $20$ & $\kappa_\lambda c_g^3$ & $0.414 \pm 0.002$ & $0.457 \pm 0.0023$ \\
+  $21$ & $\kappa_\lambda\kappa_t c_g^2$ & $0.467 \pm 0.0052$ & $0.515 \pm 0.0058$ \\
+  $22$ & $c_2 c_g^2$ & $2.08 \pm 0.013$ & $2.31 \pm 0.014$ \\
+  $23$ & $\kappa_t c_2 c_g$ & $0.52 \pm 0.027$ & $0.58 \pm 0.031$ \\
+  \midrule
+  \multicolumn{2}{l}{$\sigma_{\text{SM}} = A_1+A_2+A_3$} & $28.024 \pm 0.0059$ & $31.08 \pm 0.0066$ \\
+  \bottomrule
+  \end{tabular}
+  \caption{Total cross section $A$-coefficients of Eq.~\eqref{eq:heft} at
+    $\sqrt{s}=13$ and $13.6$~TeV, obtained by summing the differential
+    coefficients over the $1440$ cells of the $(p_T^{\PH\PH}, \theta^{*}, \mHH)$
+    grid as in Eq.~\eqref{eq:app:sum}. The quoted uncertainties are the square
+    roots of the diagonal of the summed covariance, i.e. the uncertainty of the
+    fit alone. The last row is the Standard Model cross section, $A_1+A_2+A_3$,
+    the only combination that survives at $c_2=c_g=c_{2g}=0$; its uncertainty
+    uses the corresponding $3\times3$ block of the covariance and therefore
+    includes the correlations among the three terms.}
+  \label{tab:app:xsec_coefficients}
+\end{table}
+
+\subsection{Closure}
+
+Two checks are worth recording, both performed by the script.
+
+The first is the Standard Model point. Summing $A_1+A_2+A_3$ gives $28.02$~fb at
+$13$~TeV, against the $27.85$~fb of the NLO parameterisation used by the CMS Run~2 \HH
+combination, an agreement of $0.6\%$. The whole sector reachable with the top Yukawa,
+the trilinear coupling and $c_2$ closes at the same level: the box coefficient $A_1$
+agrees with the published value to $1\%$, the interference $A_2$ to $3\%$, the
+pure-triangle $A_3$ to $4\%$, and the three $c_2$ terms $A_4$, $A_5$, $A_6$ to between
+$5$ and $9\%$.
+
+The second is the rest of the coupling space, and there the comparison does not close.
+The coefficients involving $c_{2g}$ disagree with the published NLO values by up to
+an order of magnitude ($A_7$, the $c_{2g}^2$ term), and every coefficient linear in
+$c_{2g}$ --- $A_8$, $A_9$, $A_{10}$, $A_{14}$, $A_{16}$ and $A_{17}$ --- comes out
+with the opposite sign. The purely gluonic $c_g$ terms are high by about $50\%$.
+
+The pattern is regular enough to point at its own cause: the sign flips are
+exactly the six coefficients that are \emph{linear} in $c_{2g}$, while $A_7$,
+the only one quadratic in it, keeps its sign and is instead too large. That is
+what an opposite sign convention for $c_{2g}$ would produce, with the residual
+factor in $A_7$ pointing to a normalisation of the same coupling on top of it.
+
+\textcolor{red}{These files are the placeholder set, so this is expected to be a
+convention or bookkeeping issue rather than a physics statement, but it should be
+resolved before the numbers are released: the sector spanned by $\kappa_t$, $\klambda$
+and $c_2$ closes at the percent level, while the $c_{2g}$ sector is not usable as it
+stands. The full comparison is printed by \texttt{scripts/xsec\_coefficients/}.}

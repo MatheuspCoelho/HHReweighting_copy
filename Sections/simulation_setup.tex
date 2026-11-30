@@ -1,0 +1,50 @@
+\section{Simulation setup and event generation}
+\label{eventsimulation}
+
+The event simulation is performed using the available implementation of the non-linear EFT framework at NLO QCD in the \texttt{Powheg-Box-V2} \cite{powheg1,powheg2,powheg3,HEFTpowheg}. In order to perform a fit on the $A$-coefficients, 5000 samples were generated at $13.6$ TeV, with 40000 events each, and with the PDF set \texttt{PDF4LHC15nlo30}\cite{pdf}. The top-quark mass is $m_\PQt=173.0$~GeV, renormalized in the on-shell scheme, and the Higgs boson mass is set to $m_\PH=125.0$~GeV. The renormalization and factorization scales are set to $\mu_R=\mu_F=\mHH/2$; $\alpha_s(m_\PZ)=0.118$ is taken from the PDF set and the new physics scale is set to $\Lambda=1$~TeV. 
+
+The samples were produced  with Gaussian distributed  couplings combinations within the ranges shown in Table \ref{tab:HEFTcouplings}. One may notice that the choice of ranges is broader when compared to the available benchmarks discussed in the literature \cite{clusterxanda1, Capozi:2019xsi}. Nevertheless, given the wide spectrum of experimental analyses with different sensitivities and phase space coverage, it is important to cover the parameter space as much as possible. Test-samples are separated and excluded from the fit for further validation tests. The test-samples were chosen to represent the validation region exhibited in Table \ref{tab:HEFTcouplings}. The test-samples are shown in Appendix \ref{samples}.
+\begin{table}[ht]
+\centering
+\begin{tabular}{c c c}
+\hline
+Parameter & Range & Validation Region \\
+\hline
+$k_{\lambda}$ & $[\,-18, 18\,]$   & $[\,-8, 10\,]$    \\
+$k_{t}$       & $[\,-5, 7\,]$     & $[\,0.5, 1.5\,]$  \\
+$c_{2}$       & $[\,-6.5, 6.5\,]$ & $[\,-1, 1\,]$     \\
+$c_g$         & $[\,-6.5, 6.5\,]$ & $[\,-1, 1\,]$     \\
+$c_{2g}$      & $[\,-6.5, 6.5\,]$ & $[\,-1, 1\,]$     \\
+\hline
+\end{tabular}
+\caption{Allowed ranges for the Wilson coefficients in HEFT, together with the ranges used for the validation region.}
+\label{tab:HEFTcouplings}
+\end{table}
+
+
+
+
+%Additional information regarding the input for \texttt{Powheg} is provided on Table \ref{tab:POWHEGinput}, such as the choice of renormalization and factorization scales ($\mu_R$, $\mu_F$), and the new physics scale, $\Lambda$.
+
+
+
+%\begin{table}[ht]
+%\centering
+%\begin{tabular}{c|c}
+%\hline
+%Input & Value  \\
+%\hline
+%Generator          & \texttt{Powheg-Box-V2} at NLO QCD \\
+%$m_t$              & $173.0$ GeV \\
+%$m_\text{H}$ & $125.0$ GeV \\
+%$\mu_{R}=\mu_F=\mu_\text{EFT}$ & $m_{hh}/2$  \\
+%$\mu_{R}=\mu_F$ & $m_{\HH}/2$  \\
+%PDF         & \texttt{PDF4LHC15nlo30} \\
+%$\alpha_s(m_Z)$            & $0.118$ \\
+%$\sqrt{s}$           & $13$ and $13.6$ TeV \\
+%$\Lambda$      & $1$ TeV \\
+%\hline
+%\end{tabular}
+%\caption{Relevant \texttt{Powheg} input parameters. The top-quark mass is fixed to $173$ GeV and is renormalized in the on-shell scheme. The $\alpha_s$ value is taken from the corresponding PDF. }
+%\label{tab:POWHEGinput}
+%\end{table}

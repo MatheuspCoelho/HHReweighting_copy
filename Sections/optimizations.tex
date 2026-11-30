@@ -1,0 +1,202 @@
+\section{$A$-coefficients extraction scheme}
+\label{extraction scheme}
+
+\subsection{Choice of reweighting variable(s)}
+
+At LO, the standard choice for the differential phase space variables, $\xi$, is $\xi=\{m_{\HH},|\cos\theta^*|\}$, where  $\theta^*$ is the angle between one of the Higgs bosons (in the \HH center-of-mass frame) and the beam. These variables are well motivated for two reasons: first, $m_{\HH}$ is the variable most sensitive to BSM effects; second, $\theta^*$ is uncorrelated with $m_{\HH}$. Together, these variables fully describe the $2\to2$ process. As we aim for NLO QCD precision, an additional variable might be included to capture new effects in the differential shapes, due to initial state radiation (ISR), for example.
+
+However, as discussed in the literature, $\theta^*$ is known to be nearly flat throughout the EFT space and therefore provides little shape information \cite{Alasfar:2023xpc}. With \ggHH being generated at NLO QCD, the addition of variables sensitive to extra radiation effects in our parameterization may not be so accurate, as \texttt{Powheg} includes a Sudakov form factor to account for such effects, which introduces an exponential dependence on the Wilson coefficients, thus deviating from the polynomial form shown in Equation \eqref{eq:heft}. These considerations raise the question of the optimal choice of variables in our ELR formula. For practical use in experimental analyses, the usage of more variables is particularly important when one wants to reweight other kinematic variables beyond $\xi$, and/or when experimental cuts and detector effects are considered. It is also impractical to derive a 1D parameterization for any relevant kinematical variable, especially when considering that the final fit variable in a given measurement is very analysis-dependent---it could even be the output of a signal-vs-background DNN classifier, which reinforces the need for a global ELR scheme that allows for the description of any variable. This is achieved by the 3D parameterization, as it provides a general picture of the event kinematics, and therefore improves the reweighting of any quantity beyond the set of variables considered in the extraction of the coefficients. Moreover, with more kinematical granularity in the parameterization, the ELR becomes more sensitive to the nonlinear effects that experimental selections produce in the differential shapes.
+
+In order to provide a multi-dimensional ELR scheme, we should investigate which set of variables to use. Given that one of the goals is to have a robust ELR formula for applications in experimental analyses, the \HH transverse momentum $p^{\HH}_T$ is naturally a good candidate, since it encodes the experimental cuts generally applied to leading and subleading objects. The $\theta^*$ variable is also affected by cuts and hence is a useful variable in this context. Further options were explored for the third variable, such as the acoplanarity $A_{\phi}=1-\Delta\phi/\pi$, the Higgs boson transverse momentum $p^\text{H}_T$, and others. However, $p^{\HH}_T$ was found to outperform these variables when validating the ELR in realistic phase spaces.
+
+Based on these considerations, we provide $A$-coefficients in a 3D parameterization with $\xi=\{m_{\HH},|\cos\theta^*|,p^{\HH}_T\}$.
+
+
+
+
+%Given these considerations, it is clear that the choice of variables is not trivial, and the best prescription might depend on the context of application.
+
+%the addition of variables sensitive to NLO effects in our parameterization may not be so accurate, as \texttt{Powheg} includes a Sudakov form factor to account for extra radiation, which introduces an exponential dependence on the Wilson coefficients, therefore deviating from the polynomial form shown in \eqref{poly}. Given these considerations, it is clear that the choice of variables is not trivial, and the best prescription might depend on the context of application.
+
+%Furthermore, when subtracting the IR divergences introduced by virtual and real NLO QCD corrections, the Sudakov form factor introduces an exponential dependence on the Wilson coefficients
+
+%\subsection{Binning choices and improvements in the boosted regime}
+
+\subsection{Binning choices, fit strategy and convergence}
+
+
+
+
+
+%\begin{figure}[t]
+%  \centering
+%  \begin{minipage}[b]{0.5\linewidth}
+%    \centering
+%      \includegraphics[width=1.03\linewidth]{plot_param2_250_2000_1d_json_convergence.pdf}
+%  \end{minipage}\hfill
+%  \begin{minipage}[b]{0.5\linewidth}
+%    \centering
+%        \includegraphics[width=1.03\linewidth]{plot_param5_250_2000_1d_json_convergence.pdf}
+%  \end{minipage}
+% \begin{minipage}[b]{0.5\linewidth}
+%    \centering
+%      \includegraphics[width=1.05\linewidth]{plot_param10_250_2000_1d_json_convergence.pdf}
+%  \end{minipage}\hfill
+%  \caption{Convergence of the 1D coefficients with major contributions in the high-mass region: $A_2$, $A_5$ and $A_{10}$.}
+%  \label{convergence2}
+%\end{figure}
+
+The binning used to extract the formulas is shown in Table \ref{binedge}, where we draw attention to the fact that we have both extended the $m_{\HH}$ domain and increased its granularity. Due to the lack of statistics for high-mass events, further slicing of this region into a higher-dimensional binning leads to many samples with no entries. Our strategy, therefore, is to use a 3D binning only in the low-mass region $(m_{\HH}<1000\text{ GeV})$, while keeping a 1D binning in the remaining phase space. Notably, there is a trade-off between how much kinematic information can be extracted by using more bins and how this affects the statistical accuracy in the fit. %--- in essence, having more samples in the fit reduces the uncertainties on the coefficients. 
+This is an important consideration, since we want to keep the uncertainties of our coefficients under control as they will be accounted for in addition to those from the experimental analyses.
+
+\renewcommand{\arraystretch}{1.1}
+\begin{table}[t]
+\centering
+\begin{tabular}{|c|l|}
+\hline
+Variable & Bin edges \\ \hline
+$m_{\HH}\:\text{[GeV]}$
+& \textcolor{blue}{$250,\:270,\:290,\:310,\:330,\:350,\:370,\:390,\:410,\:430,\:450,\:470,\:490$} \\
+& \textcolor{blue}{$510,\:530,\:550,\:570,\:590,\:610,\:630,\:650,\:670,\:690,\:710,\:730,\:750$} \\
+& \textcolor{blue}{$800,\:850,\:900,\:950,\:1000$}$,\:1050,\:1100,\:1200,\:1300,\:1400,\:1500,$\\
+& $1600,\:1800,\:2000,\:13600$ \\ \hline
+$|\cos\theta^*|$
+& \textcolor{blue}{$0.0,\:0.25,\:0.5,\:0.75,\:1.0$} \\ \hline
+$p^{\HH}_T\:\text{[GeV]}$
+& \textcolor{blue}{$0.0,\:20,\:40,\:60,\:80,\:100,\:140,\:200,\:290,\:2500$} \\ \hline
+\end{tabular}
+\caption{Bin edges considered. The blue color indicates where binning is 3D.}
+\label{binedge}
+\end{table}
+\renewcommand{\arraystretch}{1.0}
+
+
+\begin{figure}[t]
+  \centering
+  \begin{minipage}[b]{0.5\linewidth}
+    \centering
+    \includegraphics[width=1.03\linewidth]{plot_param1_250_2000_3d_json_convergence.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.5\linewidth}
+    \centering
+    \includegraphics[width=1.03\linewidth]{plot_param2_250_2000_3d_json_convergence.pdf}
+  \end{minipage}
+ \begin{minipage}[b]{0.5\linewidth}
+    \centering
+     \includegraphics[width=1.05\linewidth]{plot_param3_250_2000_3d_json_convergence.pdf}
+  \end{minipage}\hfill
+  \caption{Convergence of the 3D coefficients defining the SM-like subspace, projected into $m_{\text{HH}}$.}
+  \label{convergence1}
+\end{figure}
+\begin{figure}[h!]
+  \centering
+  \begin{minipage}[b]{0.5\linewidth}
+    \centering
+      \includegraphics[width=1\linewidth]{plot_param16_250_2000_3d_json_convergence.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.5\linewidth}
+    \centering
+        \includegraphics[width=1\linewidth]{plot_param17_250_2000_3d_json_convergence.pdf}
+  \end{minipage}
+ \begin{minipage}[b]{0.5\linewidth}
+    \centering
+      \includegraphics[width=1\linewidth]{plot_param19_250_2000_3d_json_convergence.pdf}
+  \end{minipage}\hfill
+   \begin{minipage}[b]{0.5\linewidth}
+    \centering
+      \includegraphics[width=1\linewidth]{plot_param23_250_2000_3d_json_convergence.pdf}
+  \end{minipage}\hfill
+  \caption{Convergence of some of the NLO QCD 3D coefficients projected into $m_{\text{HH}}$. As a general behavior, all NLO coefficients carry greater uncertainties than those in the LO regime.}
+  \label{convergence3}
+\end{figure}
+
+A per bin iteratively reweighted least squares (IRLS) is
+employed for the derivation of all coefficients. The method consists of iteratively applying the standard weighted least squares
+with solution,
+\begin{equation}
+ \vec{A}^j=\left( C^\top\cdot X^{-1}_j \cdot C \right)^{-1}\cdot C^\top \cdot X^{-1}_j\cdot\vec{\sigma}^j_\ggHH,   
+\end{equation}
+where $\vec{A}^j$ and $\vec{\sigma}^j_\ggHH$ denote the 23 HEFT coefficients and the input
+samples cross section for a given bin $j$. The 23 coupling combinations associated with
+each HEFT sample are encoded in $C^\top$, which therefore has dimension
+$23\times N_{\text{samples}}$. The diagonal weight matrix $X^{-1}$ has entries given by the inverse of the variance of each
+sample. For a given input sample in the $n$th iteration, the variance $\delta^2\sigma^j$
+can be computed as
+\begin{equation}
+\begin{split}
+        %&\delta^2\sigma^j = \sigma^j_{\text{pred}}\times\frac{\sigma_\ggHH}{w_{\text{tot}}}\frac{\sum_{i\in j} w^2_i}{|\sum_{i\in j} w_i|},\\
+        &\delta^2\sigma^j=\sigma^j_{\text{pred}}\times c,\\
+        &\text{for }\sigma^j_{\text{pred}}=Poly(\mathbf{c}^{\text{HEFT}},\mathbf{A}^j_{(n-1)})\text{, and }c=\frac{\sigma_\ggHH}{w_{\text{tot}}}\frac{\sum_{i\in j} w^2_i}{|\sum_{i\in j} w_i|}.
+\end{split}
+\end{equation}
+Therefore $\sigma^j_{\text{pred}}$ is the predicted cross section in the bin $j$ given by
+the ($n-1$)th iteration, $\sigma_\ggHH$ and $w_{\text{tot}}$ are the total cross section
+and the total sum of generator-level weights in the corresponding sample, and
+$\sum_{i\in j} w_i$ is the sum of generator-level weights in the bin $j$. Notice that the $c$
+factor is fixed by the input sample statistics. In order to ensure the fit to be stable
+near $\sigma^j_{\text{pred}}\sim0$, we regularize the variance with a term given by $\lambda c^2$,
+where $\lambda=0.1$ was found to be a safe value for the conditioning of the linear system. Thus,
+the $i$th sample contributing to the bin $j$ has the following entry in the weight matrix
+$X^{-1}$: 
+\begin{equation}
+    (X^{-1}_j)_{ii}=\bigg(\frac{1}{\sigma^j_{\text{pred}} \times c +\lambda c^2}\bigg)_{ii}.
+\end{equation}
+Finally, the seed to the algorithm is given by replacing $\sigma^j_{\text{pred}}$ by the MC
+cross section in the corresponding bin. The algorithm stops once the predictions $\sigma_{\text{pred}
+}$ provided by the coefficients of subsequent iterations ($A^j_{(n)}$, $A^j_{(n+1)}$) match within $0.1\%$.
+
+
+
+The convergence of the HEFT $A$-coefficients for different numbers of samples used in the $A-$coefficients 3D fit is shown in Figure \ref{convergence1} for $A_1$, $A_2$, and $A_3$, which define the SM-like subspace involving only combinations of $\kappa_{\lambda}$ and $\kappa_{t}$. The coefficient $A_2$ drives the destructive interference between the triangle and box diagrams, which is pronounced around  $m_{\HH}=2m_t$, as evidenced by the dip in this region. It can be seen that the SM-like subspace tends to zero in the high-mass region. These figures show that the coefficients converge already for $n=1000$ samples. On the other hand, Figure \ref{convergence3} illustrates the convergence of the coefficients induced by diagrams that first appear at NLO QCD ($A_{>15}$), which exhibit instability, requiring more samples to converge. The coefficients were cross-checked against those provided in Ref.~\cite{Bär:2968974}. While perfect agreement is found for the LO coefficients, disagreements are observed for the NLO ones, with the coefficients derived in this note showing better convergence and smoother shapes. Both the larger MC budget and the broader ranges considered for the anomalous couplings contribute to better constraining the coefficients in the fit.
+
+
+%in the LO coefficients we see perfect agreement, while to model the NLO coefficients the 009 range in which was done was not enough to model the total cross sections in all basis points needed for the matrix method [2]
+
+
+
+
+
+
+%\begin{figure}[t]
+%  \centering
+%  \begin{minipage}[b]{0.5\linewidth}
+%    \centering
+%      \includegraphics[width=1\linewidth]{Figures/plot_param3_250_1000_3d_5000_cWLS_IRLS.pdf}
+%  \end{minipage}\hfill
+%  \begin{minipage}[b]{0.5\linewidth}
+%    \centering
+%        \includegraphics[width=1\linewidth]{Figures/plot_param18_250_1000_3d_5000_cWLS_IRLS.pdf}
+%  \end{minipage}\hfill
+%  \caption{Comparison between some of the coefficients obtained with cWLS and ILS fits for the $m_{hh}$ bins in $p^h_T\subset[0, 20]$, $|\cos\theta^*|\subset[0,0.25]$ in the 3D scenario. While the LO (left) coefficients still have good convergence in both fits, the NLO (right) ones become even more sensitive, showing unphysical shapes in the ILS approach.}
+%  \label{fig:cWLSxILS}
+%\end{figure}
+%For the 3D coefficients, a dedicated fit is performed separately for the low-mass (3D, $\leq1000$ GeV) and high-mass (1D, $>1000$ GeV) regions, where for the latter, the coefficients are the same ones as obtained by the 1D-WLS fit in the corresponding region. For the low-mass region, the phase-space is highly sensitive to the destructive interference between the diagrams, which translates to some samples with low statistics around, for example, $m_{hh}=2m_t$, where the interference between the box and triangle diagrams is maximal. Although this represents an important shape effect that we want to be  well described by our coefficients, it is by definition overlooked by the WLS fit, since the samples exhibiting this feature contribute less to the fit in the region where this effect takes place. In other words, the WLS fit introduce a bias in the coefficients, because it favors some kinematic regimes over others. Therefore, we enforce maximal and minimal values to the weight that a given sample can contribute to the WLS fit. This prevent some samples to completely dominate the fit, as well as include a minimal floor to which samples with higher uncertainties but with valuable shape information can contribute. The maximal and minimal values for the weights were chosen to be $100$ and $0.001$ times the median of weights for the corresponding bin, meaning that weights above (below) these thresholds are clipped to the maximal (minimal) value. This range is chosen so that the coefficients and the covariance matrix stay stable, without a significant enhancement in the uncertainties. %The response of the coefficients to the different approaches can be seen in Figure \ref{}, where we compare the WLS and the clipped WLS (cWLS) fits. For HEFT, the most affected coefficients are those entering at NLO QCD, especially in the region near $2m_t$. 
+%This bias, inherent to the WLS fit, is absent in other fitting algorithms, such as ordinary least squares (OLS) and iterative least squares (ILS). Nonetheless, coefficients obtained with these methods were found to be more unstable, and therefore less reliable. This can be seen in Figure \ref{fig:cWLSxILS}, where the NLO QCD coefficients from HEFT given by the ILS method vary violently from bin-to-bin when compared to those given by the clipped WLS (cWLS) approach, with the latter being the method used in the extraction of the 3D coefficients.
+
+
+%\subsection{Fit convergence}
+
+
+%On the other hand, Figure \ref{convergence2} illustrates the convergence of some of the dominant coefficients in the high-mass region, and thus more sensitive to BSM physics---namely $A_2$, $A_5$, and $A_{10}$. The coefficients related to NLO QCD contributions $(A_{>15})$ exhibit some instability and noise, as shown in Figure \ref{convergence3}. %Notice that some NLO coefficients (e.g. $A_{16}$) tends to enhance the negative contribution in the interference region, but this contribution is expected to be in the order of $5\%$ at most.
+
+%\subsection{Possible future expansions}
+
+\subsection{Transport to other collision energies and PDF sets}\label{sec:transport}
+
+The fitted coefficients were mapped to the other COM energies  and also adjusted to the newer PDF set \texttt{PDF4LHC21\_40} \cite{PDF4LHCWorkingGroup:2022cjn} by means of binned transport factors. For a given generated event, the subprocess final state kinematics (e.g. $\{m_{\HH},|\cos\theta^*|,p^\HH_T\}$) are fixed. Therefore, with $\hat{s}=x_1x_2s$ and $y=\frac{1}{2}\ln{(x_1/x_2)}$ held constant, a change in the COM energy implies scaling the momentum fractions with $x^\prime_i=x_i\sqrt{s/s^\prime}$ and can be factorized as
+\begin{equation}\label{eq:transport}
+    \frac{d\sigma^\prime(\sqrt{s}^\prime)/d\hat{s}dy}{d\sigma(\sqrt{s})/d\hat{s}dy}=\frac{s}{s^\prime}\frac{f^\prime(x^\prime_1,\mu_F)f^\prime(x^\prime_2,\mu_F)}{f(x_1,\mu_F)f(x_2,\mu_F)},
+\end{equation}
+where $f^\prime$ stands for the new PDF. This only depends on initial state quantities and, therefore, from the parameterization shown in Eq.~\eqref{eq:heft}, this is to say that the $A$-coefficients can be scaled with per bin transfer factors that multiplies all the 23 terms:
+\begin{equation}\label{eq:transport2}
+    A^{\prime i}_j=T_jA^i_j.
+\end{equation}
+These factors can be extracted by accessing the initial state partons in the generated events at $\sqrt{s}=13.6$ TeV, to which one can use the $x\to x^\prime$ transport to get both the numerator and denominator in Eq.~\eqref{eq:transport}. Once this is computed for all events, the per bin $T$-factors are then extracted and used to rescale the $A$-coefficients to both $13$ and $14$ TeV, and also to account for effects induced by the new PDF. For a given bin $j$, the covariance matrices are accordingly scaled as
+\begin{equation}\label{eq:transport3}
+C_{kl}(\sqrt{s}^\prime,j) = T_j^2 \left[ C_{kl}(\sqrt{s},j)
+                      + r_j^2\, A_k^j A_l^j \right],
+\end{equation}
+since $cov(TA_k,TA_l)=T^2cov(A_k,A_l)$. The second term is due to the statistical uncertainty $r_j$ in the extraction of the $T_j$-factor. The coefficients are validated with additional samples generated at the corresponding COM energies and with the new PDF set \texttt{PDF4LHC21\_40}, and found to provide the same level of accuracy as the fitted coefficients, but without requiring the generation of thousands of new samples for new dedicated fits. Additional details and validation of this procedure is provided in Appendices~\ref{pdf_validation} and \ref{HEFT13tev}.    
+
+
+The 3D coefficients for HEFT, along with their corresponding covariance matrices, in all the three COM energies ($\sqrt{s}=13$, $13.6$, $14$ TeV) and consistent with the \texttt{PDF4LHC21\_40} PDF set are available as ancillary files in the arXiv submission.
