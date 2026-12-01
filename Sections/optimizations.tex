@@ -133,7 +133,7 @@ Therefore $\sigma^j_{\text{pred}}$ is the predicted cross section in the bin $j$
 the ($n-1$)th iteration, $\sigma_\ggHH$ and $w_{\text{tot}}$ are the total cross section
 and the total sum of generator-level weights in the corresponding sample, and
 $\sum_{i\in j} w_i$ is the sum of generator-level weights in the bin $j$. Notice that the $c$
-factor is fixed by the input sample statistics. In order to ensure the fit to be stable
+factor, defined in the second line, is fixed by the input sample statistics: $\sigma^j_{\text{pred}}\times c$ is the variance of the scaled Poisson distribution that approximates a sum of weighted events~\cite{Bohm:2013gla}, with its mean taken from the previous iteration. In order to ensure the fit to be stable
 near $\sigma^j_{\text{pred}}\sim0$, we regularize the variance with a term given by $\lambda c^2$,
 where $\lambda=0.1$ was found to be a safe value for the conditioning of the linear system. Thus,
 the $i$th sample contributing to the bin $j$ has the following entry in the weight matrix
