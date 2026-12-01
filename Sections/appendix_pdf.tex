@@ -1,14 +1,9 @@
-\section{Validation of the coefficients with \texttt{PDF4LHC21\_40}}\label{pdf_validation}
-
-To test the method presented in Section~\ref{sec:transport}, ten additional samples are generated at $13.6$ TeV using the PDF set \texttt{PDF4LHC21\_40}, based on the basis points discussed in Ref.~\cite{HHMatrix_R5}. We then investigate the distribution of pulls obtained across all bins of $m_\HH$, $|\cos\theta^*|$, and $p^\HH_T$, for both the fitted (blue) and the transported coefficients (gray), as shown in Figure \ref{fig:pdf_transport}. Gaussian-like properties are found for both cases, suggesting that both set of coefficients provide meaningful modeling, with a slight improvement found with the transported ones. Figure \ref{genlevelmhh_transport} shows some of the $m_\HH$ distributions obtained in two of the basis points (BPs).
-
-
-\begin{figure}[]
+\begin{figure}[t]
     \centering    \includegraphics[width=0.8\linewidth]{Figures/pdf_transfer_13p6TeV_HEFT_pulls.pdf}
     \caption{Pulls obtained with both set of $A$-coefficients per $(\mHH, |\cos\theta^*|, \pt^{HH})$ bin, on the basis points, against a unit Gaussian (dashed).}
     \label{fig:pdf_transport}
 \end{figure}
-\begin{figure}[]
+\begin{figure}[h!]
   \centering
   \begin{minipage}[b]{0.5\linewidth}
     \centering
@@ -21,4 +16,12 @@ To test the method presented in Section~\ref{sec:transport}, ten additional samp
   \caption{Parton-level truth $m_{\HH}$ distributions given by both  3D polynomials in HEFT. The blue distributions correspond to the fitted coefficients left at \texttt{PDF4LHC15}, while the red distributions are obtained with the transported coefficients, consistent with \texttt{PDF4LHC21}.}
   \label{genlevelmhh_transport}
 \end{figure}
+
+\section{Validation of the coefficients with \texttt{PDF4LHC21\_40}}\label{pdf_validation}
+
+
+To test the method presented in Section~\ref{sec:transport}, ten additional samples are generated at $13.6$ TeV using the PDF set \texttt{PDF4LHC21\_40}, based on the basis points discussed in Ref.~\cite{HHMatrix_R5}. We then investigate the distribution of pulls obtained across all bins of $m_\HH$, $|\cos\theta^*|$, and $p^\HH_T$, for both the fitted (blue) and the transported coefficients (gray), as shown in Figure \ref{fig:pdf_transport}. Gaussian-like properties are found for both cases, suggesting that both set of coefficients provide meaningful modeling, with a slight improvement found with the transported ones. Figure \ref{genlevelmhh_transport} shows some of the $m_\HH$ distributions obtained in two of the basis points (BPs).
+
+
+
 

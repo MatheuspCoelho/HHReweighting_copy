@@ -26,20 +26,6 @@ A crucial test using raw MC information consists of investigating distributions 
 
 Figure \ref{genlevelpth} compares the 1D and 3D formulas for two of the test-samples, using the SM and multiple samples as input, as well as the latest 3D coefficients found in the literature \cite{Cadamuro:2025car}. The 3D ELR is expected to outperform the 1D-$m_{\HH}$ one in the $p^\text{H}_T$ distribution, as $p^\text{H}_T$ is a function of multiple kinematical variables and therefore it is better mapped by the 3D coefficients. It is noticeable the fine-tuning achieved with the 3D multi-ref strategy.
 
-To quantify the performance of a given ELR strategy, we use all our test samples and combine a global chi-squared with a normality check---in the spirit of a Kolmogorov-Smirnov (K-S) test. We have, then,
-\begin{equation}
-    \begin{split}
-        &\chi^2=\frac{1}{N_\text{samples}N_\text{bins}}\sum^{N_\text{samples}}_{k}\sum^{N_\text{bins}}_j\:\frac{(r_{k,j}-s_{k,j})^2}{\sigma^2_{k,j}},\\
-    \end{split}
-    \label{chi}
-\end{equation}
-where $r_{k,j}$ and $s_{k,j}$ denote the ELR prediction and the MC truth, respectively, for the test-sample $k$ in the bin $j$. Poissonian and $A$-coefficients propagated uncertainties are considered in $\sigma_{k,j}$, while theoretical uncertainties, common to the ELR and the MC truth, are discussed in Section~\ref{uncertainties_theo}. We also write the pulls as
-\begin{equation}
-    p_{k,j}=\frac{r_{k,j}-s_{k,j}}{\sigma_{k,j}}.
-\end{equation}
-The normality test consists of analyzing the pull distribution and checking how close it is to a standard normal distribution, $\mathcal{N}(0,1)$. The presence of skewness in this distribution indicates whether the ELR formula tends to underestimate or overestimate the results. In this sense, the $\chi^2$ provides a global metric to examine the overall agreement between reweighted and MC-generated samples, while the pull distribution helps us to identify mismodeling in the shapes. Ideally, a good ELR scheme yields $\chi^2 \sim 1$, pull distribution with mean $\mu \sim 0$, and standard deviation $\sigma\sim 1$. Figure \ref{stats} exhibits the statistical parameters computed from each method, with our 3D multi-ref approach showing the best results. Similar conclusions can be made based on the results at $\sqrt{s}=13$ and $14$ TeV (see Appendix \ref{HEFT13tev}).
-
-
 \begin{figure}[t]
   \centering
   \begin{minipage}[b]{0.5\linewidth}
@@ -67,6 +53,21 @@ The normality test consists of analyzing the pull distribution and checking how 
     \caption{Pulls obtained with all test samples in all $p^\text{H}_T$ bins in HEFT. We show the mean ($\mu$) calculated from all pulls and its corresponding error, given by $\sigma/\sqrt{N}$, where $N = N_{\text{samples}} \times N_{\text{bins}}$ is the total number of pulls, and $\sigma$ is the standard deviation of the pulls. The global chi-squared is given by Equation \eqref{chi}.}
     \label{stats}
 \end{figure}
+
+To quantify the performance of a given ELR strategy, we use all our test samples and combine a global chi-squared with a normality check---in the spirit of a Kolmogorov-Smirnov (K-S) test. We have, then,
+\begin{equation}
+    \begin{split}
+        &\chi^2=\frac{1}{N_\text{samples}N_\text{bins}}\sum^{N_\text{samples}}_{k}\sum^{N_\text{bins}}_j\:\frac{(r_{k,j}-s_{k,j})^2}{\sigma^2_{k,j}},\\
+    \end{split}
+    \label{chi}
+\end{equation}
+where $r_{k,j}$ and $s_{k,j}$ denote the ELR prediction and the MC truth, respectively, for the test-sample $k$ in the bin $j$. Poissonian and $A$-coefficients propagated uncertainties are considered in $\sigma_{k,j}$, while theoretical uncertainties, common to the ELR and the MC truth, are discussed in Section~\ref{uncertainties_theo}. We also write the pulls as
+\begin{equation}
+    p_{k,j}=\frac{r_{k,j}-s_{k,j}}{\sigma_{k,j}}.
+\end{equation}
+The normality test consists of analyzing the pull distribution and checking how close it is to a standard normal distribution, $\mathcal{N}(0,1)$. The presence of skewness in this distribution indicates whether the ELR formula tends to underestimate or overestimate the results. In this sense, the $\chi^2$ provides a global metric to examine the overall agreement between reweighted and MC-generated samples, while the pull distribution helps us to identify mismodeling in the shapes. Ideally, a good ELR scheme yields $\chi^2 \sim 1$, pull distribution with mean $\mu \sim 0$, and standard deviation $\sigma\sim 1$. Figure \ref{stats} exhibits the statistical parameters computed from each method, with our 3D multi-ref approach showing the best results. Similar conclusions can be made based on the results at $\sqrt{s}=13$ and $14$ TeV (see Appendix \ref{HEFT13tev}).
+
+
 
 %This also explains why the 3D formula outperforms the 1D approach in this context, as the former allows us to keep track of the nonlinear effects introduced by the cuts. To exemplify this, suppose an analysis employs cuts on the final-state jets' $p_T$, requiring them to be above a given threshold. Naturally, when using the 3D formula, this will cause more events to receive weights associated with higher values of the $p^{hh}_T$ binning, in contrast to the generator-level case. On the other hand, the 1D formula is, by construction, insensitive to this.
 
